@@ -1,13 +1,13 @@
-http://aasthaenterprises.in, http://www.aasthaenterprises.in {
-	redir https://www.aasthaenterprises.in{uri} 301
+http://anantindustry.in, http://www.anantindustry.in {
+	redir https://www.anantindustry.in{uri} 301
 }
 
-https://aasthaenterprises.in {
+https://anantindustry.in {
 	import https_defaults
-	redir https://www.aasthaenterprises.in{uri} 301
+	redir https://www.anantindustry.in{uri} 301
 }
 
-https://www.aasthaenterprises.in {
+https://www.anantindustry.in {
 	import https_defaults
 	root * /srv/anant-industries
 	encode zstd gzip
