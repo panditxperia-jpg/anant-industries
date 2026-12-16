@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/anant-web.iml" filepath="$PROJECT_DIR$/.idea/anant-web.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/anantstatic.iml" filepath="$PROJECT_DIR$/.idea/anantstatic.iml" />
     </modules>
   </component>
 </project>

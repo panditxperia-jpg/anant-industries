@@ -1,0 +1,9 @@
+(https_defaults) {
+	tls {
+		protocols tls1.2 tls1.3
+	}
+	header Strict-Transport-Security "max-age=86400"
+}
+
+# Load one *.caddy file per site. Caddy provisions HTTPS per hostname.
+import sites/*.caddy

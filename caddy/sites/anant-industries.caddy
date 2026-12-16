@@ -1,0 +1,48 @@
+http://aasthaenterprises.in, http://www.aasthaenterprises.in {
+	redir https://www.aasthaenterprises.in{uri} 301
+}
+
+https://aasthaenterprises.in {
+	import https_defaults
+	redir https://www.aasthaenterprises.in{uri} 301
+}
+
+https://www.aasthaenterprises.in {
+	import https_defaults
+	root * /srv/anant-industries
+	encode zstd gzip
+
+	header {
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src https://static.figma.com; frame-src https://www.google.com; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		-Server
+	}
+
+	@hidden {
+		path_regexp hidden `(^|/)\.`
+		not path_regexp acme `^/\.well-known/acme-challenge/[A-Za-z0-9_-]+$`
+	}
+	@legacyProduct path_regexp legacy `^/products/([a-z0-9-]+)/(?:index\.html)?$`
+	@cleanProduct path_regexp clean `^/products/([a-z0-9-]+)$`
+
+	route {
+		respond @hidden 403
+		redir /index.html /{http.request.uri.prefixed_query} 301
+
+		handle @legacyProduct {
+			@exists file /products/{re.legacy.1}/index.html
+			redir @exists /products/{re.legacy.1}{http.request.uri.prefixed_query} 301
+			respond 404
+		}
+
+		handle {
+			rewrite @cleanProduct /products/{re.clean.1}/index.html
+			file_server {
+				disable_canonical_uris
+			}
+		}
+	}
+}

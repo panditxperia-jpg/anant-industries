@@ -1,3 +1,37 @@
+:root[data-product="c-z-purlins"],
+:root[data-product="turbo-fans"] {
+  --pd-accent: #00d886;
+  --pd-accent-dark: #075b3c;
+}
+:root[data-product="cable-tray"] {
+  --pd-accent: #01c4f4;
+  --pd-accent-dark: #07556a;
+}
+:root[data-product="color-coated-coils"] {
+  --pd-accent: #ff43f2;
+  --pd-accent-dark: #6b2268;
+}
+:root[data-product="color-profile-sheets"] {
+  --pd-accent: #fe2857;
+  --pd-accent-dark: #75152c;
+}
+:root[data-product="galvanized-corrugated-sheets"] {
+  --pd-accent: #00b8d9;
+  --pd-accent-dark: #07505e;
+}
+:root[data-product="linear-profile-sheets"] {
+  --pd-accent: #ff8100;
+  --pd-accent-dark: #783d08;
+}
+:root[data-product="metal-decking-sheet"] {
+  --pd-accent: #7155fe;
+  --pd-accent-dark: #30226e;
+}
+:root[data-product="roofing-sheet-accessories"] {
+  --pd-accent: #f0eb19;
+  --pd-accent-dark: #77720b;
+}
+
 .pd-page {
   --pd-line: color-mix(in srgb, var(--text) 16%, transparent);
   min-height: 100dvh;
@@ -49,6 +83,9 @@
 }
 
 .pd-subnav > a:last-child {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   padding: 10px 18px;
   border-radius: 3px;
   background: var(--pd-accent);
@@ -67,7 +104,7 @@
 .pd-brand-layout {
   min-height: 590px;
   display: grid;
-  grid-template-columns: 1fr 0.9fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   align-items: center;
   gap: 64px;
 }
@@ -139,7 +176,7 @@
 }
 
 .pd-brand-art {
-  height: 500px;
+  min-height: 500px;
   position: relative;
   display: grid;
   place-items: center;
@@ -298,8 +335,7 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(circle at 20% 20%, var(--pd-accent), transparent 99%);
+  background: radial-gradient(circle at 20% 20%, var(--pd-accent), transparent 99%);
 }
 
 .pd-media-glow {
@@ -435,25 +471,12 @@
   line-height: 1.2;
 }
 
-.pd-feature-tabs p {
+.pd-feature-tabs .feature-description {
   grid-column: 2;
-  max-height: 0;
-  margin-top: 0;
-  overflow: hidden;
-  color: rgb(0 0 0 / 65%);
+  margin-top: 12px;
+  color: #434347;
   font-size: 14px;
   line-height: 1.45;
-  opacity: 0;
-  transition:
-    max-height 0.35s ease,
-    margin-top 0.35s ease,
-    opacity 0.35s ease;
-}
-
-.pd-feature-tabs button.active p {
-  max-height: 120px;
-  margin-top: 12px;
-  opacity: 1;
 }
 
 .pd-feature-media {
@@ -663,6 +686,7 @@
   gap: 22px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pd-side);
   scrollbar-width: thin;
   scrollbar-color: var(--pd-accent) var(--pd-line);
 }
@@ -745,6 +769,7 @@
   gap: 18px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pd-side);
   scrollbar-width: thin;
   scrollbar-color: var(--pd-accent) var(--pd-line);
 }
@@ -856,26 +881,13 @@
   font-size: 13px;
 }
 
-.pd-reveal {
-  opacity: 0;
-  transform: translateY(34px);
-  transition:
-    opacity 0.75s cubic-bezier(0.2, 0.7, 0, 1),
-    transform 0.75s cubic-bezier(0.2, 0.7, 0, 1);
-}
-
-.pd-reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 @media (max-width: 1040px) {
   .pd-brand-layout {
     grid-template-columns: 1fr;
   }
 
   .pd-brand-art {
-    height: 430px;
+    min-height: 0;
   }
 
   .pd-feature-player {
@@ -905,34 +917,42 @@
     width: calc(100% - 32px);
   }
 
-  .pd-main-nav nav {
-    display: none;
-  }
-
   .pd-subnav {
     padding: 0 16px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+    position: static;
   }
 
-  .pd-subnav > span,
-  .pd-subnav nav {
+  .pd-subnav > span {
     display: none;
   }
 
-  .pd-subnav > a:last-child {
-    margin-left: auto;
+  .pd-subnav nav {
+    width: 100%;
+    order: 1;
+    margin-left: 0;
+    gap: 18px;
+  }
+
+  .pd-subnav nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .pd-brand-hero {
-    padding-top: 54px;
+    padding: 40px 0;
   }
 
   .pd-brand-layout {
     min-height: auto;
-    gap: 34px;
+    gap: 24px;
   }
 
   .pd-brand-copy h1 {
-    font-size: 50px;
+    font-size: clamp(36px, 8vw, 56px);
     letter-spacing: -2.5px;
   }
 
@@ -953,10 +973,6 @@
     font-size: 11px;
   }
 
-  .pd-brand-art {
-    height: 360px;
-  }
-
   .pd-product-mark {
     width: 285px;
   }
@@ -972,8 +988,8 @@
   }
 
   .pd-intro {
-    padding-top: 72px;
-    padding-bottom: 80px;
+    width: 100%;
+    padding-block: 0;
   }
 
   .pd-intro > h2 {
@@ -1006,7 +1022,7 @@
 
   .pd-section-title h2,
   .pd-related-heading h2 {
-    font-size: 44px;
+    font-size: clamp(34px, 7vw, 44px);
     letter-spacing: -2px;
   }
 
@@ -1086,7 +1102,7 @@
   }
 
   .pd-quote h2 {
-    font-size: 47px;
+    font-size: clamp(32px, 7vw, 47px);
     letter-spacing: -2.4px;
   }
 
@@ -1164,19 +1180,16 @@
 .pd-feature-tabs button {
   padding: 16px;
   position: relative;
+  color: var(--muted);
+}
+
+.pd-feature-tabs button:hover {
+  color: var(--text);
 }
 
 .pd-feature-tabs button.active {
   background: rgb(255 255 255 / 90%);
   color: #19191c;
-}
-
-.pd-feature-tabs p {
-  color: currentColor;
-}
-
-.pd-feature-tabs button.active p {
-  opacity: 0.72;
 }
 
 .pd-feature-tabs button > i {
@@ -1405,6 +1418,12 @@
 
   .pd-testimonial-rail article {
     flex-basis: calc(100vw - 32px);
+  }
+  .pd-testimonial-heading {
+    flex-wrap: wrap;
+  }
+  .pd-numbers strong {
+    font-size: clamp(30px, 8vw, 45px);
   }
 }
 

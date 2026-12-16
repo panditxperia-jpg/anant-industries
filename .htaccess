@@ -1,0 +1,32 @@
+# Apache 2.4, in the document root beside index.html.
+Options -Indexes -MultiViews
+DirectorySlash Off
+RewriteEngine On
+RewriteOptions AllowNoSlash
+
+# Deny access to dotfiles and directories such as .git. Keep ACME validation available.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F]
+
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src https://static.figma.com; frame-src https://www.google.com; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+</IfModule>
+
+# Redirect only explicit index.html requests, not internal rewrites.
+RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]"
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} "\s/+products/[a-z0-9-]+/index\.html[?\s]"
+RewriteCond %{DOCUMENT_ROOT}/products/$1/index.html -f
+RewriteRule ^products/([a-z0-9-]+)/index\.html$ /products/$1 [R=301,L]
+
+# Normalize old, trailing-slash product URLs to the same clean URL.
+RewriteCond %{DOCUMENT_ROOT}/products/$1/index.html -f
+RewriteRule ^products/([a-z0-9-]+)/$ /products/$1 [R=301,L]
+
+# Serve the real file without changing the URL in the browser.
+RewriteCond %{DOCUMENT_ROOT}/products/$1/index.html -f
+RewriteRule ^products/([a-z0-9-]+)$ products/$1/index.html [END]

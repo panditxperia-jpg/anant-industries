@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-pnpm run dev
+site="$(mktemp -d)"
+trap 'rm -rf "$site"' EXIT
+bash .figma/make/stage-static "$site"
+python3 -m http.server "${PORT:-8443}" --bind "${FIGMA_DEV_SERVER_HOST:-0.0.0.0}" --directory "$site"

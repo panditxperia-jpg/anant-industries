@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!Caddyfile
+!caddy/
+!caddy/sites/
+!caddy/sites/*.caddy
+!index.html
+!robots.txt
+!sitemap.xml
+!products/
+!products/**
+!src/
+!src/**
