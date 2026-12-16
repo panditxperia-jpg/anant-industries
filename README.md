@@ -24,12 +24,15 @@ docker run -d --name anant-industries --restart unless-stopped \
   anant-industries
 ```
 
-Caddy obtains and renews the certificates automatically. Keep the `/data` volume when replacing the container; it contains TLS certificates and private keys. UDP 443 is optional and enables HTTP/3. The main `Caddyfile` imports `caddy/sites/*.caddy` in the image. Anant’s site file contains its clean product URLs, canonical host redirects, and security headers. Caddy does not read `.htaccess`; that file remains available for Apache deployments.
+Caddy obtains and renews the certificates automatically. Keep the `/data` volume when replacing the container; it contains TLS certificates and private keys. UDP 443 is optional and enables HTTP/3. The main `Caddyfile` imports `/etc/caddy/sites/*.caddy` in the image. Anant’s site file contains its clean product URLs, canonical host redirects, and security headers. Caddy does not read `.htaccess`; that file remains available for Apache deployments.
+
+The image serves Anant’s site from `/usr/share/caddy`, with images under `/usr/share/caddy/src/assets/`. Don’t mount another directory over `/usr/share/caddy` unless it contains the complete site; the mount hides the files built into the image. After changing the Dockerfile or site files, rebuild the image and recreate the container rather than just restarting it. Reuse your existing certificate volumes and any additional site mounts.
 
 After starting the container, check `docker logs anant-industries` for certificate errors. Verify that the clean URL returns `200`, and that the HTTP and legacy URLs redirect to the HTTPS site and clean route:
 
 ```sh
 curl -I https://www.anantindustry.in/products/metal-decking-sheet
+curl -I https://www.anantindustry.in/src/assets/home.webp
 curl -IL 'http://anantindustry.in/products/metal-decking-sheet/index.html?test=1'
 ```
 
