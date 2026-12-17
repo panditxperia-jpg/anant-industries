@@ -392,7 +392,7 @@
   background:
     linear-gradient(to bottom, transparent 76%, var(--bg)),
     linear-gradient(112deg, rgb(13 28 44 / 32%), rgb(13 28 44 / 8%) 74%),
-    url("./assets/home.webp") center 54% / cover no-repeat,
+    url("./assets/home.webp") center / contain no-repeat,
     #252a31;
   pointer-events: none;
 }
