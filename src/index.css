@@ -399,7 +399,7 @@
 .hero-copy {
   position: relative;
   min-width: 0;
-  width: min(100%, 820px);
+  width: 100%;
   padding: clamp(16px, 3svh, 32px);
   border-radius: 25px;
 }
