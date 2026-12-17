@@ -429,7 +429,7 @@
   z-index: -1;
   border-radius: calc(var(--hero-frame-radius) - 1px - var(--hero-photo-inset));
   background:
-    radial-gradient(ellipse at center, rgb(20 25 30 / 87%) 24%, rgb(20 25 30 / 68%) 58%, rgb(20 25 30 / 18%)),
+    radial-gradient(ellipse at center, rgb(20 25 30 / 79%) 24%, rgb(20 25 30 / 54%) 58%, rgb(20 25 30 / 12%)),
     url("./assets/home.webp") center 54% / cover no-repeat,
     #1d2023;
   box-shadow: inset 0 1px 2px rgb(6 12 20 / 70%),
