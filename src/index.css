@@ -52,63 +52,73 @@
 }
 
 :root {
-  --bg: #080b16;
-  --nav: #0c1020;
-  --surface: #101627;
-  --surface-strong: #131b30;
-  --border: #2a3751;
-  --text: #f5f8ff;
-  --muted: #b3bed5;
-  --subtle: #a1afca;
-  --teal: #79ecd9;
-  --pink: #c2adff;
-  --button-bg: #a0f4e9;
-  --button-text: #071925;
+  --brand-cyan: #24e5ff;
+  --brand-blue: #067cff;
+  --brand-cobalt: #0751c0;
+  --brand-ice: #c4f3ff;
+  --brand-ink: #07192e;
+  --brand-metal: linear-gradient(110deg, #63baff 0%, var(--brand-cyan) 63%, #92f7ff 100%);
+  --brand-night: linear-gradient(135deg, #0e3c7a, #081a31 75%);
+  --brand-rim-dark: #608ebd;
+  --bg: #061123;
+  --nav: #09182d;
+  --surface: #0c2038;
+  --surface-strong: #102b4b;
+  --border: #2b4869;
+  --text: #f3faff;
+  --muted: #b8cce2;
+  --subtle: #a2bad5;
+  --teal: #74e8ff;
+  --pink: #96caff;
+  --button-bg: #75dfff;
+  --button-color: var(--brand-metal);
+  --button-text: var(--brand-ink);
   --shadow: 0 16px 38px rgb(2 4 14 / 22%);
   --prod-btn-txt: #b3bed5;
-  --hero-gradient: linear-gradient(110deg, #84f6ed 8%, #a9afff 70%, #cbb6ff);
-  --grid-line: rgb(153 183 255 / 8%);
-  --glow: rgb(92 79 208 / 20%);
+  --hero-gradient: var(--brand-metal);
+  --grid-line: rgb(95 177 255 / 11%);
+  --glow: rgb(6 124 255 / 23%);
   --radius: 18px;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --glass-fill: rgb(15 22 40 / 88%);
-  --glass-rim: #536181;
-  --glass-sheen: radial-gradient(ellipse at 18% 0%, rgb(166 216 255 / 18%), transparent 64%),
-    linear-gradient(155deg, rgb(224 236 255 / 10%), transparent 48%, rgb(160 129 255 / 9%));
+  --glass-fill: rgb(8 27 51 / 88%);
+  --glass-rim: #416b95;
+  --glass-sheen: radial-gradient(ellipse at 18% 0%, rgb(93 202 255 / 21%), transparent 64%),
+    linear-gradient(155deg, rgb(200 235 255 / 13%), transparent 45%, rgb(6 124 255 / 14%));
   --glass-shadow: inset 0 1px 0 rgb(236 246 255 / 24%),
     inset 0 -1px 0 rgb(168 190 255 / 8%), 0 12px 32px rgb(2 6 20 / 26%);
   --glass-blur: blur(20px) saturate(155%);
   --glass-panel: linear-gradient(112deg, transparent 36%, rgb(222 244 255 / 8%) 51%, transparent 66%),
     var(--glass-sheen), var(--glass-fill);
-  --glass-caption: linear-gradient(155deg, rgb(205 231 255 / 16%), transparent 58%), rgb(12 22 40 / 88%);
+  --glass-caption: linear-gradient(155deg, rgb(139 227 255 / 20%), transparent 58%), rgb(6 27 53 / 91%);
   --button-sheen: linear-gradient(180deg, rgb(255 255 255 / 60%), transparent 43%, rgb(16 107 147 / 12%));
 }
 
 :root[data-theme="light"] {
-  --bg: #f2f5fc;
-  --nav: #f9fbff;
+  --bg: #eaf5ff;
+  --nav: #f6fbff;
   --surface: #fff;
-  --surface-strong: #e6ecf9;
-  --border: #c6d0e4;
-  --text: #141d32;
-  --muted: #44536f;
-  --subtle: #475778;
-  --teal: #00625c;
-  --pink: #553598;
-  --button-bg: #14574f;
+  --surface-strong: #dceeff;
+  --border: #b9d2e9;
+  --text: #0d2744;
+  --muted: #355571;
+  --subtle: #3d5a77;
+  --teal: #005782;
+  --pink: #064baf;
+  --button-bg: #0753ae;
+  --button-color: linear-gradient(110deg, #0847ac, #006184);
   --button-text: #fff;
   --shadow: 0 12px 36px rgb(20 36 75 / 10%);
   --prod-btn-txt: #44536f;
-  --hero-gradient: linear-gradient(110deg, #00625c, #4d388e 85%);
-  --grid-line: rgb(53 74 140 / 9%);
-  --glow: rgb(103 110 229 / 14%);
-  --glass-fill: rgb(248 251 255 / 89%);
-  --glass-rim: #aabbd5;
+  --hero-gradient: linear-gradient(110deg, #0948b5, #00668e 87%);
+  --grid-line: rgb(2 85 167 / 10%);
+  --glow: rgb(6 124 255 / 14%);
+  --glass-fill: rgb(244 251 255 / 90%);
+  --glass-rim: #a0c2df;
   --glass-sheen: radial-gradient(ellipse at 18% 0%, rgb(255 255 255 / 95%), transparent 64%),
-    linear-gradient(155deg, rgb(255 255 255 / 62%), transparent 48%, rgb(128 145 232 / 15%));
+    linear-gradient(155deg, rgb(255 255 255 / 62%), transparent 48%, rgb(34 157 241 / 16%));
   --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 95%),
     inset 0 -1px 0 rgb(82 105 164 / 12%), 0 12px 30px rgb(45 67 128 / 14%);
-  --button-sheen: linear-gradient(180deg, rgb(196 255 250 / 17%), transparent 46%, rgb(0 19 33 / 18%));
+  --button-sheen: linear-gradient(180deg, rgb(204 244 255 / 12%), transparent 46%, rgb(0 19 33 / 18%));
 }
 
 @layer base {
@@ -197,7 +207,7 @@
   height: 100%;
   align-content: end;
   padding-bottom: 100px;
-  background: #122e38;
+  background: #0d3053;
   color: #fff;
 }
 .logo .image-fallback {
@@ -220,7 +230,7 @@
   min-height: 100dvh;
   overflow: clip;
   background:
-    radial-gradient(ellipse 650px 360px at 14% 0%, color-mix(in srgb, var(--teal), transparent 89%), transparent),
+    radial-gradient(ellipse 650px 360px at 14% 0%, color-mix(in srgb, var(--brand-cyan), transparent 88%), transparent),
     radial-gradient(ellipse 620px 510px at 78% 280px, var(--glow), transparent),
     radial-gradient(ellipse 800px 570px at 94% 28%, var(--glow), transparent),
     radial-gradient(ellipse 780px 640px at 0% 62%, var(--glow), transparent),
@@ -247,7 +257,7 @@
   z-index: 50;
 }
 .logo {
-  width: 130px;
+  width: 146px;
   min-height: 44px;
   display: flex;
   flex-direction: column;
@@ -315,7 +325,7 @@
 }
 .theme-toggle button.active {
   color: var(--button-text);
-  background: var(--button-sheen), var(--button-bg);
+  background: var(--button-sheen), var(--button-color), var(--button-bg);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 44%), 0 3px 9px rgb(6 12 26 / 22%);
 }
 .button {
@@ -337,7 +347,7 @@
   transform: translateY(-2px);
 }
 .button-primary {
-  background: var(--button-sheen), var(--button-bg);
+  background: var(--button-sheen), var(--button-color), var(--button-bg);
   color: var(--button-text);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 48%), 0 5px 16px rgb(6 12 26 / 20%);
 }
@@ -379,9 +389,9 @@
   aspect-ratio: 1.25;
   min-height: 365px;
   overflow: hidden;
-  border: 1px solid #596a91;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: 28px;
-  background: #203c64;
+  background: #1466ab;
   box-shadow: 0 28px 80px rgb(2 6 20 / 32%), 0 0 48px var(--glow);
   color: #fff;
 }
@@ -408,15 +418,15 @@
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #091222 0%, transparent 43%),
-    linear-gradient(128deg, rgb(34 19 87 / 35%), transparent 48%, rgb(20 115 134 / 20%));
+  background: linear-gradient(0deg, #06162a 0%, transparent 43%),
+    linear-gradient(128deg, rgb(7 68 169 / 35%), transparent 48%, rgb(36 229 255 / 20%));
 }
 .hero-trace {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  color: #91f9eb;
+  color: #94f4ff;
   opacity: .78;
   pointer-events: none;
 }
@@ -429,7 +439,7 @@
 }
 .hero-plate,
 .hero-meta {
-  border: 1px solid #7d91af;
+  border: 1px solid var(--brand-rim-dark);
   background: var(--glass-caption);
   box-shadow: inset 0 1px 0 rgb(234 246 255 / 25%), 0 6px 20px rgb(0 0 0 / 25%);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -444,7 +454,7 @@
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 1.3px;
-  color: #c8f6ef;
+  color: var(--brand-ice);
 }
 .hero-label {
   width: fit-content;
@@ -716,10 +726,10 @@ h2 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
   overflow: hidden;
-  border: 1px solid #365468;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: var(--radius);
   background: linear-gradient(135deg, rgb(161 220 255 / 15%), transparent 48%),
-    linear-gradient(125deg, #102e3c, #182344);
+    var(--brand-night);
   box-shadow: var(--glass-shadow);
   color: #fff;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0, 1);
@@ -738,7 +748,7 @@ h2 {
 .turbo-copy > p:nth-of-type(2) {
   max-width: 710px;
   margin-top: 8px;
-  color: #ccddde;
+  color: #cce3f7;
   font-size: 19px;
   line-height: 1.3;
 }
@@ -823,7 +833,7 @@ h2 {
   bottom: 38px;
   z-index: 1;
   padding: 6px 10px;
-  border: 1px solid #7d91af;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: 999px;
   background: var(--glass-caption);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -930,22 +940,23 @@ h2 {
   grid-template-columns: 0.9fr 1.1fr;
   overflow: hidden;
   scroll-snap-align: start;
-  border: 1px solid #566079;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: var(--radius);
   box-shadow: var(--glass-shadow);
+  background: radial-gradient(ellipse at 0% 0%, var(--story-glow), transparent 70%), var(--brand-night);
   color: #fff;
 }
 .trust-slide-1 {
-  background: linear-gradient(135deg, #302661, #11182f);
+  --story-glow: #125caa;
 }
 .trust-slide-2 {
-  background: linear-gradient(135deg, #135059, #0b2434);
+  --story-glow: #096583;
 }
 .trust-slide-3 {
-  background: linear-gradient(135deg, #58355c, #23172b);
+  --story-glow: #174cb0;
 }
 .trust-slide-4 {
-  background: linear-gradient(135deg, #634330, #262034);
+  --story-glow: #165a9c;
 }
 .trust-slide-copy {
   padding: clamp(34px, 5vw, 68px);
@@ -954,7 +965,7 @@ h2 {
   background: linear-gradient(150deg, rgb(216 228 255 / 14%), transparent 55%);
 }
 .trust-slide-copy > span {
-  color: #b8f4ed;
+  color: var(--brand-ice);
   font-family: "Inter:Medium";
   font-size: 16px;
 }
@@ -1009,7 +1020,7 @@ h2 {
   color: #fff;
   font-family: "Inter:Semi Bold";
   padding: 4px 8px;
-  border: 1px solid #7d91af;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: 999px;
   background: var(--glass-caption);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -1150,28 +1161,28 @@ h2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 72px;
-  border: 1px solid #465477;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: var(--radius);
   background: linear-gradient(135deg, rgb(193 226 255 / 14%), transparent 47%),
-    radial-gradient(ellipse at top left, #2c2459, transparent 67%),
-    linear-gradient(125deg, #111a31, #101826 75%);
+    radial-gradient(ellipse at top right, #125a88, transparent 67%),
+    var(--brand-night);
   box-shadow: var(--glass-shadow);
   color: #fff;
 }
 .contact-section .eyebrow {
-  color: #c2adff;
+  color: var(--brand-ice);
 }
 .contact-section form {
   min-width: 0;
   padding: clamp(16px, 2.5vw, 28px);
-  border: 1px solid #617396;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: 20px;
-  background: linear-gradient(155deg, rgb(202 226 255 / 15%), transparent 58%), #101728;
+  background: linear-gradient(155deg, rgb(103 206 255 / 16%), transparent 58%), #0a2240;
   box-shadow: inset 0 1px 0 rgb(238 246 255 / 28%), 0 16px 38px rgb(4 8 19 / 35%);
   color-scheme: dark;
 }
 .contact-section :focus-visible {
-  outline-color: #79ecd9;
+  outline-color: var(--brand-ice);
 }
 .contact-copy h2 {
   margin-top: 36px;
@@ -1181,14 +1192,14 @@ h2 {
 .contact-copy > p:not(.eyebrow):not(.location) {
   max-width: 505px;
   margin-top: 34px;
-  color: #c7bdc9;
+  color: #cfdef0;
   font-size: 19px;
   line-height: 1.3;
 }
 .contact-copy small {
   display: block;
   margin-top: 70px;
-  color: #c7bdc9;
+  color: #cfdef0;
   font-size: 16px;
 }
 .phone {
@@ -1199,7 +1210,7 @@ h2 {
 }
 .contact-copy .location {
   margin-top: 43px;
-  color: #c7bdc9;
+  color: #cfdef0;
   line-height: 1.3;
 }
 form h3 {
@@ -1211,7 +1222,7 @@ form label {
   flex-direction: column;
   gap: 9px;
   margin-bottom: 20px;
-  color: #e4dde7;
+  color: #e1efff;
   font-family: "Inter:Medium";
   font-size: 14px;
 }
@@ -1225,10 +1236,10 @@ select,
 textarea {
   width: 100%;
   min-width: 0;
-  border: 1px solid #617096;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: 8px;
   outline: none;
-  background: #172238;
+  background: #0d2a4a;
   color: #fff;
   font-family: "Inter:Regular";
   font-size: 15px;
@@ -1251,8 +1262,8 @@ textarea::placeholder {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #79ecd9;
-  box-shadow: 0 0 0 3px rgb(121 236 217 / 25%);
+  border-color: var(--brand-cyan);
+  box-shadow: 0 0 0 3px rgb(36 229 255 / 25%);
 }
 form .button {
   width: 100%;
@@ -1262,7 +1273,7 @@ form .button {
 form > small {
   display: block;
   margin-top: 16px;
-  color: #bbaebf;
+  color: #c2d7ed;
   font-size: 14px;
 }
 .footer {
@@ -1766,7 +1777,7 @@ form > small {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 15%, #4320a3, var(--bg) 48%);
+  background: radial-gradient(circle at 50% 15%, var(--glow), var(--bg) 55%);
   text-align: center;
 }
 .not-found > span {
@@ -2200,6 +2211,6 @@ form > small {
   :root[data-theme="light"] {
     --glass-fill: var(--surface);
     --glass-blur: none;
-    --glass-caption: #101c30;
+    --glass-caption: #081d36;
   }
 }

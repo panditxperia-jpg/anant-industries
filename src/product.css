@@ -1,49 +1,13 @@
-:root[data-product="c-z-purlins"],
-:root[data-product="turbo-fans"] {
-  --pd-accent: #00d886;
-  --pd-accent-dark: #075b3c;
-}
-:root[data-product="cable-tray"] {
-  --pd-accent: #01c4f4;
-  --pd-accent-dark: #07556a;
-}
-:root[data-product="color-coated-coils"] {
-  --pd-accent: #ff43f2;
-  --pd-accent-dark: #6b2268;
-}
-:root[data-product="color-profile-sheets"] {
-  --pd-accent: #fe2857;
-  --pd-accent-dark: #75152c;
-}
-:root[data-product="galvanized-corrugated-sheets"] {
-  --pd-accent: #00b8d9;
-  --pd-accent-dark: #07505e;
-}
-:root[data-product="linear-profile-sheets"] {
-  --pd-accent: #ff8100;
-  --pd-accent-dark: #783d08;
-}
-:root[data-product="metal-decking-sheet"] {
-  --pd-accent: #7155fe;
-  --pd-accent-dark: #30226e;
-}
-:root[data-product="roofing-sheet-accessories"] {
-  --pd-accent: #f0eb19;
-  --pd-accent-dark: #77720b;
-}
-
 .pd-page {
+  --pd-accent: var(--teal);
+  --pd-accent-dark: var(--brand-cobalt);
   --pd-line: color-mix(in srgb, var(--text) 16%, transparent);
-  --pd-label-color: color-mix(in srgb, var(--pd-accent) 68%, #f5f8ff);
+  --pd-label-color: var(--teal);
   min-height: 100dvh;
   overflow: clip;
   background: radial-gradient(ellipse 760px 540px at 95% 34%, var(--glow), transparent),
     radial-gradient(ellipse 800px 640px at 0% 78%, var(--glow), transparent), var(--bg);
   color: var(--text);
-}
-
-:root[data-theme="light"] .pd-page {
-  --pd-label-color: color-mix(in srgb, var(--pd-accent-dark) 75%, #11182a);
 }
 
 .pd-wrap {
@@ -95,7 +59,7 @@
   align-items: center;
   padding: 10px 18px;
   border-radius: 999px;
-  background: var(--button-sheen), var(--button-bg);
+  background: var(--button-sheen), var(--button-color), var(--button-bg);
   color: var(--button-text);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 44%);
 }
@@ -333,7 +297,7 @@
 }
 
 .pd-button-solid {
-  background: var(--button-sheen), var(--button-bg);
+  background: var(--button-sheen), var(--button-color), var(--button-bg);
   color: var(--button-text);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 44%);
 }
@@ -580,7 +544,7 @@
   bottom: 28px;
   z-index: 1;
   padding: 6px 10px;
-  border: 1px solid #7d91af;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: 999px;
   background: var(--glass-caption);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -857,17 +821,21 @@
 .pd-quote {
   margin-top: 120px;
   padding: clamp(48px, 7vw, 96px);
-  border: 1px solid #465477;
+  border: 1px solid var(--brand-rim-dark);
   border-radius: var(--radius);
   background: linear-gradient(135deg, rgb(193 226 255 / 14%), transparent 47%),
-    radial-gradient(ellipse at 90% 0%, var(--pd-accent-dark), transparent 72%),
-    linear-gradient(135deg, #202046, #111829);
+    radial-gradient(ellipse at 90% 0%, #125a88, transparent 72%),
+    var(--brand-night);
   box-shadow: var(--glass-shadow);
   color: #fff;
 }
 
 .pd-quote .pd-label {
-  color: #c8f6ef;
+  color: var(--brand-ice);
+}
+
+.pd-quote :focus-visible {
+  outline-color: var(--brand-ice);
 }
 
 .pd-quote h2 {
@@ -881,7 +849,7 @@
 .pd-quote > p:not(.pd-label) {
   max-width: 720px;
   margin-top: 28px;
-  color: rgb(255 255 255 / 72%);
+  color: #cfdef0;
   font-size: 19px;
   line-height: 1.5;
 }
@@ -893,8 +861,8 @@
 }
 
 .pd-quote .pd-button-solid {
-  background: #fff;
-  color: #141217;
+  background: var(--button-sheen), var(--brand-metal);
+  color: var(--brand-ink);
 }
 
 .pd-footer {
@@ -1229,8 +1197,8 @@
 }
 
 .pd-feature-tabs button.active {
-  background: #e6edfd;
-  color: #171e30;
+  background: linear-gradient(145deg, #effaff, #c9e9ff);
+  color: var(--brand-ink);
 }
 
 .pd-feature-tabs button.active > span:first-child {
