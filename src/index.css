@@ -468,27 +468,30 @@
   box-shadow: 0 0 10px color-mix(in srgb, var(--brand-cyan), transparent 45%);
 }
 .hero h1 {
+  max-width: 100%;
   margin-top: clamp(9px, 2.5svh, 23px);
   font-family: "Inter:Bold", Arial, sans-serif;
-  font-size: clamp(40px, min(6.1vw, 10svh), 88px);
-  line-height: .98;
-  letter-spacing: -.075em;
+  font-size: clamp(40px, min(8.1vw, 15svh), 114px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
   text-shadow: var(--hero-text-shadow);
 }
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   @media (forced-colors: none) and (prefers-reduced-transparency: no-preference) {
     .hero h1 {
       background:
-        radial-gradient(ellipse at 24% 0%, #fff, transparent 53%),
-        linear-gradient(176deg, #f6fcff 8%, #c7dbe9 37%, #fff 45%, #e7f5ff 52%, #c0d5e6 78%, #effaff 98%);
+        linear-gradient(112deg, transparent 13%, rgb(255 255 255 / 52%) 24%, transparent 36%, transparent 71%, rgb(242 251 255 / 45%) 81%, transparent 92%),
+        linear-gradient(180deg, #fff 12%, #e9f6ff 26%, #a9c3d5 47%, #fff 49%, #f4fbff 53%, #c6dce9 61%, #acc5d7 76%, #f4fbff 94%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: .7px rgb(249 253 255 / 72%);
+      -webkit-text-stroke: 1px rgb(249 253 255 / 86%);
       text-shadow: none;
-      filter: drop-shadow(0 1px 0 rgb(255 255 255 / 36%))
-        drop-shadow(0 3px 2px rgb(10 17 26 / 82%))
-        drop-shadow(0 9px 13px rgb(137 182 220 / 21%));
+      filter: drop-shadow(0 -1px 0 rgb(255 255 255 / 46%))
+        drop-shadow(0 2px 0 rgb(116 153 177 / 70%))
+        drop-shadow(0 5px 4px rgb(10 17 26 / 85%))
+        drop-shadow(0 10px 16px rgb(153 198 231 / 29%));
     }
   }
 }
