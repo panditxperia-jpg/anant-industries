@@ -384,6 +384,7 @@
   overflow: auto;
 }
 .hero-copy {
+  --hero-frame-radius: 25px;
   --hero-photo-inset: clamp(5px, 0.65vw, 9px);
   position: relative;
   isolation: isolate;
@@ -393,7 +394,7 @@
   flex-direction: column;
   justify-content: center;
   padding: clamp(16px, 3svh, 32px);
-  border-radius: 25px;
+  border-radius: var(--hero-frame-radius);
 }
 .hero-copy,
 .service-line {
@@ -403,16 +404,36 @@
   -webkit-backdrop-filter: var(--hero-glass-filter);
   backdrop-filter: var(--hero-glass-filter);
 }
+.hero-copy {
+  border-color: rgb(238 246 253 / 66%);
+  border-bottom-color: rgb(154 178 200 / 48%);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgb(249 252 255 / 42%), transparent 39%),
+    radial-gradient(ellipse at 90% 100%, rgb(174 209 238 / 32%), transparent 36%),
+    linear-gradient(160deg, rgb(240 248 255 / 30%), rgb(198 218 236 / 8%) 38%, rgb(26 40 55 / 18%) 77%, rgb(220 236 250 / 24%));
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 78%),
+    inset 1px 0 2px rgb(234 247 255 / 35%),
+    inset 0 -2px 3px rgb(15 23 34 / 36%),
+    0 3px 5px rgb(7 13 20 / 20%),
+    0 15px 30px -12px rgb(7 13 20 / 58%);
+  -webkit-backdrop-filter: var(--hero-frame-filter, blur(9px) saturate(145%));
+  backdrop-filter: var(--hero-frame-filter, blur(9px) saturate(145%));
+}
 .hero-copy::before {
   content: "";
   position: absolute;
   inset: var(--hero-photo-inset);
   z-index: -1;
-  border-radius: calc(24px - var(--hero-photo-inset));
+  border-radius: calc(var(--hero-frame-radius) - 1px - var(--hero-photo-inset));
   background:
     linear-gradient(96deg, rgb(29 32 35 / 91%), rgb(29 32 35 / 80%) 48%, rgb(29 32 35 / 16%)),
     url("./assets/home.webp") center 54% / cover no-repeat,
     #1d2023;
+  box-shadow: inset 0 1px 2px rgb(6 12 20 / 70%),
+    inset 0 -1px 1px rgb(235 247 255 / 28%),
+    0 0 0 1px rgb(14 22 31 / 45%),
+    0 1px 1px 1px rgb(235 247 255 / 36%);
   pointer-events: none;
 }
 .eyebrow {
@@ -1899,8 +1920,8 @@ form > small {
     --hero-inset: clamp(12px, 3.5vw, 24px);
   }
   .hero-copy {
+    --hero-frame-radius: 18px;
     padding: clamp(14px, 3svh, 26px);
-    border-radius: 18px;
   }
   .hero h1 {
     font-size: clamp(36px, min(10vw, 8svh), 68px);
@@ -2191,6 +2212,10 @@ form > small {
   .hero {
     --hero-frost: transparent;
     --hero-glass-filter: none;
+  }
+  .hero-copy {
+    --hero-frame-filter: none;
+    background: var(--surface-strong);
   }
   .hero-label,
   .hero .button-outline {
