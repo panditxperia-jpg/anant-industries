@@ -385,7 +385,7 @@
 }
 .hero-copy {
   --hero-frame-radius: 25px;
-  --hero-photo-inset: clamp(5px, 0.65vw, 9px);
+  --hero-photo-inset: 1px;
   position: relative;
   isolation: isolate;
   min-width: 0;
@@ -407,9 +407,9 @@
   backdrop-filter: var(--hero-glass-filter);
 }
 .hero-copy {
-  border-color: rgb(238 246 253 / 66%);
+  border-color: rgb(238 246 253 / 42%);
   border-top: 0;
-  border-bottom-color: rgb(154 178 200 / 48%);
+  border-bottom-color: rgb(154 178 200 / 32%);
   background:
     radial-gradient(ellipse at 90% 100%, rgb(174 209 238 / 32%), transparent 36%),
     linear-gradient(160deg, rgb(240 248 255 / 30%), rgb(198 218 236 / 8%) 38%, rgb(26 40 55 / 18%) 77%, rgb(220 236 250 / 24%));
@@ -431,8 +431,6 @@
     radial-gradient(ellipse at center, rgb(20 25 30 / 79%) 24%, rgb(20 25 30 / 54%) 58%, rgb(20 25 30 / 12%)),
     url("./assets/home.webp") center 54% / cover no-repeat,
     #1d2023;
-  box-shadow: inset 0 -1px 1px rgb(235 247 255 / 28%),
-    0 2px 1px -1px rgb(235 247 255 / 36%);
   pointer-events: none;
 }
 .eyebrow {
