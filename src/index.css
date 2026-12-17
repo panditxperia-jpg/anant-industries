@@ -369,7 +369,6 @@
   position: relative;
   isolation: isolate;
   height: max(0px, min(720px, calc(100svh - var(--header-height, var(--header-estimate, 76px)) - var(--header-inset) - var(--hero-gap))));
-  margin-top: var(--hero-gap);
   color: #fff;
   color-scheme: dark;
 }
