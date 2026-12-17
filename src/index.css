@@ -392,7 +392,9 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
+  text-align: center;
   padding: clamp(16px, 3svh, 32px);
   border-radius: var(--hero-frame-radius);
 }
@@ -427,7 +429,7 @@
   z-index: -1;
   border-radius: calc(var(--hero-frame-radius) - 1px - var(--hero-photo-inset));
   background:
-    linear-gradient(96deg, rgb(29 32 35 / 91%), rgb(29 32 35 / 80%) 48%, rgb(29 32 35 / 16%)),
+    radial-gradient(ellipse at center, rgb(20 25 30 / 87%) 24%, rgb(20 25 30 / 68%) 58%, rgb(20 25 30 / 18%)),
     url("./assets/home.webp") center 54% / cover no-repeat,
     #1d2023;
   box-shadow: inset 0 1px 2px rgb(6 12 20 / 70%),
@@ -473,8 +475,22 @@
   letter-spacing: -.075em;
   text-shadow: var(--hero-text-shadow);
 }
-.hero h1 span {
-  color: #edf6ff;
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (forced-colors: none) and (prefers-reduced-transparency: no-preference) {
+    .hero h1 {
+      background:
+        radial-gradient(ellipse at 24% 0%, #fff, transparent 53%),
+        linear-gradient(176deg, #f6fcff 8%, #c7dbe9 37%, #fff 45%, #e7f5ff 52%, #c0d5e6 78%, #effaff 98%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: .7px rgb(249 253 255 / 72%);
+      text-shadow: none;
+      filter: drop-shadow(0 1px 0 rgb(255 255 255 / 36%))
+        drop-shadow(0 3px 2px rgb(10 17 26 / 82%))
+        drop-shadow(0 9px 13px rgb(137 182 220 / 21%));
+    }
+  }
 }
 .hero-copy > h1 + p {
   max-width: 42ch;
@@ -497,7 +513,6 @@
 }
 .hero .button-row {
   margin-top: clamp(10px, 3svh, 28px);
-  justify-content: flex-start;
   gap: 12px;
 }
 .hero .button-primary {
