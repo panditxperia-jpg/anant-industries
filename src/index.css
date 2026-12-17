@@ -383,59 +383,15 @@
   padding: var(--hero-tag-space) var(--hero-inset) clamp(10px, 3svh, 28px);
   overflow: auto;
 }
-.hero-image {
+.hero::before {
+  content: "";
   position: absolute;
   inset: 0;
   top: calc(-1 * var(--hero-header-clearance));
   z-index: -1;
-  overflow: hidden;
-  background: var(--bg);
-  color: #fff;
-}
-.hero-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(to bottom, transparent 76%, var(--bg)),
-    linear-gradient(112deg, rgb(13 28 44 / 24%), transparent 72%);
+  background: radial-gradient(ellipse at 74% 32%, rgb(146 189 229 / 14%), transparent 62%),
+    linear-gradient(135deg, #252a31, #131619 80%);
   pointer-events: none;
-}
-.hero-image > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 54%;
-  filter: saturate(.72) contrast(.96);
-  opacity: .88;
-}
-.hero-trace {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: #d5efff;
-  opacity: .6;
-  pointer-events: none;
-}
-.hero-plate {
-  position: absolute;
-  top: clamp(8px, 2.8svh, 26px);
-  left: var(--hero-inset);
-  padding: 5px 9px;
-  border-radius: 999px;
-}
-.hero-plate,
-.hero-meta {
-  z-index: 2;
-  margin-top: var(--hero-header-clearance);
-  border: 1px solid var(--brand-rim-dark);
-  background: var(--glass-caption);
-  box-shadow: inset 0 1px 0 rgb(234 246 255 / 25%), 0 6px 20px rgb(0 0 0 / 25%);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
 }
 .hero-copy {
   position: relative;
