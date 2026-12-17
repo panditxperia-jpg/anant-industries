@@ -384,7 +384,9 @@
   overflow: auto;
 }
 .hero-copy {
+  --hero-photo-inset: clamp(5px, 0.65vw, 9px);
   position: relative;
+  isolation: isolate;
   min-width: 0;
   width: 100%;
   display: flex;
@@ -401,13 +403,17 @@
   -webkit-backdrop-filter: var(--hero-glass-filter);
   backdrop-filter: var(--hero-glass-filter);
 }
-.hero-copy {
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: var(--hero-photo-inset);
+  z-index: -1;
+  border-radius: calc(24px - var(--hero-photo-inset));
   background:
-    var(--hero-frost),
     linear-gradient(96deg, rgb(29 32 35 / 91%), rgb(29 32 35 / 80%) 48%, rgb(29 32 35 / 16%)),
     url("./assets/home.webp") center 54% / cover no-repeat,
     #1d2023;
-  background-clip: padding-box;
+  pointer-events: none;
 }
 .eyebrow {
   font-family: var(--mono);
