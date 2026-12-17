@@ -383,18 +383,23 @@
   padding: var(--hero-tag-space) var(--hero-inset) clamp(10px, 3svh, 28px);
   overflow: auto;
 }
-.hero::before {
+.hero::before,
+.hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  top: calc(-1 * var(--hero-header-clearance));
   z-index: -1;
+  pointer-events: none;
+}
+.hero::before {
+  top: calc(-1 * var(--hero-header-clearance));
+  background: #252a31;
+}
+.hero::after {
   background:
     linear-gradient(to bottom, transparent 76%, var(--bg)),
     linear-gradient(112deg, rgb(13 28 44 / 32%), rgb(13 28 44 / 8%) 74%),
-    url("./assets/home.webp") center / contain no-repeat,
-    #252a31;
-  pointer-events: none;
+    url("./assets/home.webp") center / contain no-repeat;
 }
 .hero-copy {
   position: relative;
