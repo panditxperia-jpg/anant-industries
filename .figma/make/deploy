@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-site="$(mktemp -d .tmp-static.XXXXXXXX)"
-trap 'rm -rf "$site"' EXIT
+# Keep the artifact available for verification. This directory is separate
+# from the supervised dev server's temporary document root.
+site=".tmp-static-deploy"
+rm -rf -- "$site"
+mkdir -- "$site"
 bash .figma/make/stage-static "$site"
+test -f "$site/index.html"
 figma make deploy --build-dir "$site"
