@@ -360,8 +360,9 @@
 }
 .hero {
   --hero-inset: clamp(24px, 4vw, 56px);
-  --hero-frost: radial-gradient(ellipse at 14% 0%, rgb(238 247 255 / 16%), transparent 58%),
-    rgb(17 22 29 / 78%);
+  --hero-frost: linear-gradient(145deg, rgb(245 250 255 / 9%), transparent 42%, rgb(240 248 255 / 4%));
+  --hero-glass-filter: blur(1px) saturate(112%);
+  --hero-text-shadow: 0 1px 2px #111820, 0 0 5px #111820, 0 0 12px rgb(10 15 20 / 92%);
   --hero-rim: rgb(225 237 249 / 53%);
   position: relative;
   isolation: isolate;
@@ -370,9 +371,10 @@
   align-content: space-between;
   align-items: end;
   gap: 22px;
-  min-height: clamp(590px, 55vw, 715px);
+  aspect-ratio: 1264 / 848;
+  min-height: 560px;
   margin-top: clamp(24px, 3.5vw, 48px);
-  padding: clamp(92px, 10vw, 140px) var(--hero-inset) var(--hero-inset);
+  padding: clamp(80px, 8vw, 116px) var(--hero-inset) var(--hero-inset);
   border-radius: 30px;
   color: #fff;
   color-scheme: dark;
@@ -403,14 +405,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 57%;
-}
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgb(10 15 22 / 46%), transparent 35%),
-    linear-gradient(90deg, rgb(10 15 22 / 36%), transparent 74%);
+  object-fit: contain;
+  object-position: center top;
 }
 .hero-trace {
   position: absolute;
@@ -440,17 +436,16 @@
   position: relative;
   min-width: 0;
   width: min(100%, 590px);
-  padding: clamp(25px, 4vw, 48px);
+  padding: clamp(18px, 3vw, 36px);
   border-radius: 25px;
 }
 .hero-copy,
 .service-line {
   border: 1px solid var(--hero-rim);
   background: var(--hero-frost);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 34%),
-    inset 0 -1px 0 rgb(255 255 255 / 12%), 0 16px 42px rgb(0 0 0 / 28%);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%), 0 5px 20px rgb(0 0 0 / 15%);
+  -webkit-backdrop-filter: var(--hero-glass-filter);
+  backdrop-filter: var(--hero-glass-filter);
 }
 .eyebrow {
   font-family: var(--mono);
@@ -467,9 +462,10 @@
   padding: 7px 11px;
   border: 1px solid var(--hero-rim);
   border-radius: 999px;
-  background: rgb(20 26 33 / 45%);
+  background: rgb(20 26 33 / 20%);
   box-shadow: inset 0 1px 0 rgb(219 235 255 / 23%);
   color: #eff5fb;
+  text-shadow: var(--hero-text-shadow);
   text-transform: uppercase;
 }
 .hero-label > span {
@@ -486,17 +482,16 @@
   font-size: clamp(46px, 6.1vw, 88px);
   line-height: .98;
   letter-spacing: -.075em;
+  text-shadow: var(--hero-text-shadow);
 }
 .hero h1 span {
-  color: #e6f1fa;
-  background: linear-gradient(105deg, #fff, #c3d8e9 88%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #edf6ff;
 }
 .hero-copy > h1 + p {
   max-width: 42ch;
   margin-top: 24px;
   color: #eef2f6;
+  text-shadow: var(--hero-text-shadow);
   font-size: 18px;
   line-height: 1.6;
 }
@@ -551,6 +546,7 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-radius: 18px;
   color: #eff5fb;
+  text-shadow: var(--hero-text-shadow);
   list-style: none;
   font-family: var(--mono);
   font-size: 14px;
@@ -1931,9 +1927,10 @@ form > small {
   }
   .hero {
     --hero-inset: clamp(12px, 3.5vw, 24px);
+    aspect-ratio: auto;
     min-height: 0;
     gap: 14px;
-    padding-top: clamp(120px, 28vw, 188px);
+    padding-top: clamp(88px, 28vw, 200px);
     border-radius: 23px;
   }
   .hero-copy {
@@ -2217,6 +2214,7 @@ form > small {
   }
   .hero {
     --hero-frost: #171c22;
+    --hero-glass-filter: none;
   }
   .hero-label,
   .hero .button-outline {
