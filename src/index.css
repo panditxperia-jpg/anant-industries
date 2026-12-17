@@ -52,72 +52,69 @@
 }
 
 :root {
-  --brand-cyan: #24e5ff;
-  --brand-blue: #067cff;
+  --brand-cyan: #6ccfff;
   --brand-cobalt: #0751c0;
-  --brand-ice: #c4f3ff;
-  --brand-ink: #07192e;
-  --brand-metal: linear-gradient(110deg, #63baff 0%, var(--brand-cyan) 63%, #92f7ff 100%);
-  --brand-night: linear-gradient(135deg, #0e3c7a, #081a31 75%);
-  --brand-rim-dark: #608ebd;
-  --bg: #061123;
-  --nav: #09182d;
-  --surface: #0c2038;
-  --surface-strong: #102b4b;
-  --border: #2b4869;
-  --text: #f3faff;
-  --muted: #b8cce2;
-  --subtle: #a2bad5;
-  --teal: #74e8ff;
-  --pink: #96caff;
-  --button-bg: #75dfff;
+  --brand-ice: #bce7ff;
+  --brand-ink: #0a1827;
+  --brand-metal: linear-gradient(112deg, #76b1ff, #9bdcff 85%);
+  --brand-night: linear-gradient(142deg, #252a31, #131619 80%);
+  --brand-rim-dark: #777d85;
+  --bg: #111315;
+  --nav: #181a1d;
+  --surface: #1d2023;
+  --surface-strong: #282c30;
+  --border: #3d4247;
+  --text: #f7f7f4;
+  --muted: #c3c7cb;
+  --subtle: #aab0b6;
+  --teal: #9bceff;
+  --pink: var(--muted);
+  --button-bg: #92ccff;
   --button-color: var(--brand-metal);
   --button-text: var(--brand-ink);
   --shadow: 0 16px 38px rgb(2 4 14 / 22%);
-  --prod-btn-txt: #b3bed5;
-  --hero-gradient: var(--brand-metal);
-  --grid-line: rgb(95 177 255 / 11%);
-  --glow: rgb(6 124 255 / 23%);
+  --prod-btn-txt: var(--muted);
+  --hero-gradient: linear-gradient(110deg, #f3f2ee 15%, #b8c9d8 90%);
+  --grid-line: rgb(220 228 235 / 7%);
+  --glow: rgb(158 190 218 / 9%);
   --radius: 18px;
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --glass-fill: rgb(8 27 51 / 88%);
-  --glass-rim: #416b95;
-  --glass-sheen: radial-gradient(ellipse at 18% 0%, rgb(93 202 255 / 21%), transparent 64%),
-    linear-gradient(155deg, rgb(200 235 255 / 13%), transparent 45%, rgb(6 124 255 / 14%));
-  --glass-shadow: inset 0 1px 0 rgb(236 246 255 / 24%),
-    inset 0 -1px 0 rgb(168 190 255 / 8%), 0 12px 32px rgb(2 6 20 / 26%);
-  --glass-blur: blur(20px) saturate(155%);
-  --glass-panel: linear-gradient(112deg, transparent 36%, rgb(222 244 255 / 8%) 51%, transparent 66%),
+  --glass-fill: rgb(28 31 34 / 87%);
+  --glass-rim: #51565c;
+  --glass-sheen: radial-gradient(ellipse at 12% 0%, rgb(252 249 244 / 13%), transparent 62%),
+    linear-gradient(155deg, rgb(234 239 244 / 5%), transparent 50%, rgb(189 201 213 / 5%));
+  --glass-shadow: inset 0 1px 0 rgb(252 252 255 / 23%),
+    inset 0 -1px 0 rgb(225 231 238 / 5%), 0 12px 32px rgb(0 0 0 / 22%);
+  --glass-blur: blur(22px) saturate(115%);
+  --glass-panel: linear-gradient(112deg, transparent 36%, rgb(244 246 248 / 4%) 51%, transparent 66%),
     var(--glass-sheen), var(--glass-fill);
-  --glass-caption: linear-gradient(155deg, rgb(139 227 255 / 20%), transparent 58%), rgb(6 27 53 / 91%);
-  --button-sheen: linear-gradient(180deg, rgb(255 255 255 / 60%), transparent 43%, rgb(16 107 147 / 12%));
+  --glass-caption: linear-gradient(155deg, rgb(255 255 255 / 12%), transparent 58%), rgb(21 25 29 / 92%);
+  --button-sheen: linear-gradient(180deg, rgb(255 255 255 / 40%), transparent 48%, rgb(16 107 147 / 10%));
 }
 
 :root[data-theme="light"] {
-  --bg: #eaf5ff;
-  --nav: #f6fbff;
+  --bg: #f4f3ef;
+  --nav: #faf9f6;
   --surface: #fff;
-  --surface-strong: #dceeff;
-  --border: #b9d2e9;
-  --text: #0d2744;
-  --muted: #355571;
-  --subtle: #3d5a77;
-  --teal: #005782;
-  --pink: #064baf;
+  --surface-strong: #ecebe7;
+  --border: #d6d6d1;
+  --text: #1b2026;
+  --muted: #4b5259;
+  --subtle: #535b64;
+  --teal: #06488e;
   --button-bg: #0753ae;
-  --button-color: linear-gradient(110deg, #0847ac, #006184);
+  --button-color: linear-gradient(110deg, #0847ac, #075781);
   --button-text: #fff;
   --shadow: 0 12px 36px rgb(20 36 75 / 10%);
-  --prod-btn-txt: #44536f;
-  --hero-gradient: linear-gradient(110deg, #0948b5, #00668e 87%);
-  --grid-line: rgb(2 85 167 / 10%);
-  --glow: rgb(6 124 255 / 14%);
-  --glass-fill: rgb(244 251 255 / 90%);
-  --glass-rim: #a0c2df;
+  --hero-gradient: linear-gradient(110deg, #2b3540, #40556b 90%);
+  --grid-line: rgb(62 72 81 / 8%);
+  --glow: rgb(94 128 157 / 9%);
+  --glass-fill: rgb(251 250 247 / 91%);
+  --glass-rim: #d0d1d0;
   --glass-sheen: radial-gradient(ellipse at 18% 0%, rgb(255 255 255 / 95%), transparent 64%),
-    linear-gradient(155deg, rgb(255 255 255 / 62%), transparent 48%, rgb(34 157 241 / 16%));
+    linear-gradient(155deg, rgb(255 255 255 / 62%), transparent 48%, rgb(99 111 125 / 7%));
   --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 95%),
-    inset 0 -1px 0 rgb(82 105 164 / 12%), 0 12px 30px rgb(45 67 128 / 14%);
+    inset 0 -1px 0 rgb(82 91 102 / 7%), 0 12px 30px rgb(34 38 46 / 10%);
   --button-sheen: linear-gradient(180deg, rgb(204 244 255 / 12%), transparent 46%, rgb(0 19 33 / 18%));
 }
 
@@ -230,11 +227,8 @@
   min-height: 100dvh;
   overflow: clip;
   background:
-    radial-gradient(ellipse 650px 360px at 14% 0%, color-mix(in srgb, var(--brand-cyan), transparent 88%), transparent),
-    radial-gradient(ellipse 620px 510px at 78% 280px, var(--glow), transparent),
-    radial-gradient(ellipse 800px 570px at 94% 28%, var(--glow), transparent),
-    radial-gradient(ellipse 780px 640px at 0% 62%, var(--glow), transparent),
-    radial-gradient(ellipse 650px 520px at 90% 96%, var(--glow), transparent),
+    radial-gradient(ellipse 650px 470px at 78% 280px, var(--glow), transparent),
+    radial-gradient(ellipse 700px 560px at 10% 62%, var(--glow), transparent),
     var(--bg);
 }
 .section-wrap {
@@ -324,9 +318,10 @@
   cursor: pointer;
 }
 .theme-toggle button.active {
-  color: var(--button-text);
-  background: var(--button-sheen), var(--button-color), var(--button-bg);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 44%), 0 3px 9px rgb(6 12 26 / 22%);
+  color: var(--text);
+  background: var(--glass-sheen), var(--surface-strong);
+  box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 rgb(255 255 255 / 30%),
+    0 3px 9px rgb(6 12 26 / 18%);
 }
 .button {
   min-height: 48px;
@@ -391,7 +386,7 @@
   overflow: hidden;
   border: 1px solid var(--brand-rim-dark);
   border-radius: 28px;
-  background: #1466ab;
+  background: #2a3036;
   box-shadow: 0 28px 80px rgb(2 6 20 / 32%), 0 0 48px var(--glow);
   color: #fff;
 }
@@ -411,23 +406,20 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.12);
-  mix-blend-mode: luminosity;
-  opacity: .87;
+  filter: saturate(.78) contrast(1.04);
 }
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #06162a 0%, transparent 43%),
-    linear-gradient(128deg, rgb(7 68 169 / 35%), transparent 48%, rgb(36 229 255 / 20%));
+  background: linear-gradient(0deg, rgb(14 17 21 / 63%), transparent 33%);
 }
 .hero-trace {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  color: #94f4ff;
-  opacity: .78;
+  color: #d5efff;
+  opacity: .6;
   pointer-events: none;
 }
 .hero-plate {
@@ -466,7 +458,7 @@
   border-radius: 999px;
   background: var(--glass-sheen), var(--glass-fill);
   box-shadow: inset 0 1px 0 rgb(219 235 255 / 23%);
-  color: var(--teal);
+  color: var(--muted);
   text-transform: uppercase;
 }
 .hero-label > span {
@@ -474,8 +466,8 @@
   height: 7px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 10px currentColor;
+  background: var(--teal);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--teal), transparent 45%);
 }
 .hero h1 {
   margin-top: 23px;
@@ -632,12 +624,16 @@
   letter-spacing: .1em;
   text-transform: uppercase;
   line-height: 1.3;
+  color: var(--muted);
 }
 .teal {
   color: var(--teal);
 }
 .pink {
   color: var(--pink);
+}
+.kicker.teal {
+  color: var(--muted);
 }
 h2 {
   font-size: clamp(38px, 4.7vw, 64px);
@@ -860,7 +856,7 @@ h2 {
   flex-direction: column;
 }
 .metrics strong {
-  color: var(--teal);
+  color: var(--text);
   font-size: 48px;
 }
 .metrics span {
@@ -891,7 +887,7 @@ h2 {
   letter-spacing: -3.2px;
 }
 .trust-title-row h2 > span {
-  color: var(--teal);
+  color: var(--text);
 }
 .slider-controls {
   display: flex;
@@ -943,29 +939,16 @@ h2 {
   border: 1px solid var(--brand-rim-dark);
   border-radius: var(--radius);
   box-shadow: var(--glass-shadow);
-  background: radial-gradient(ellipse at 0% 0%, var(--story-glow), transparent 70%), var(--brand-night);
-  color: #fff;
-}
-.trust-slide-1 {
-  --story-glow: #125caa;
-}
-.trust-slide-2 {
-  --story-glow: #096583;
-}
-.trust-slide-3 {
-  --story-glow: #174cb0;
-}
-.trust-slide-4 {
-  --story-glow: #165a9c;
+  background: var(--glass-panel);
+  color: var(--text);
 }
 .trust-slide-copy {
   padding: clamp(34px, 5vw, 68px);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(150deg, rgb(216 228 255 / 14%), transparent 55%);
 }
 .trust-slide-copy > span {
-  color: var(--brand-ice);
+  color: var(--subtle);
   font-family: "Inter:Medium";
   font-size: 16px;
 }
@@ -978,7 +961,7 @@ h2 {
 .trust-slide-copy p {
   max-width: 510px;
   margin-top: 28px;
-  color: #e1e6f4;
+  color: var(--muted);
   font-size: 18px;
   line-height: 1.4;
 }
@@ -988,7 +971,8 @@ h2 {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  border-bottom: 1px solid rgb(255 255 255 / 50%);
+  border-bottom: 1px solid var(--glass-rim);
+  color: var(--teal);
   font-family: "Inter:Medium";
   font-size: 16px;
 }
@@ -1163,8 +1147,7 @@ h2 {
   gap: 72px;
   border: 1px solid var(--brand-rim-dark);
   border-radius: var(--radius);
-  background: linear-gradient(135deg, rgb(193 226 255 / 14%), transparent 47%),
-    radial-gradient(ellipse at top right, #125a88, transparent 67%),
+  background: linear-gradient(135deg, rgb(237 242 247 / 12%), transparent 47%),
     var(--brand-night);
   box-shadow: var(--glass-shadow);
   color: #fff;
@@ -1177,7 +1160,7 @@ h2 {
   padding: clamp(16px, 2.5vw, 28px);
   border: 1px solid var(--brand-rim-dark);
   border-radius: 20px;
-  background: linear-gradient(155deg, rgb(103 206 255 / 16%), transparent 58%), #0a2240;
+  background: linear-gradient(155deg, rgb(238 243 248 / 9%), transparent 58%), #1b1f24;
   box-shadow: inset 0 1px 0 rgb(238 246 255 / 28%), 0 16px 38px rgb(4 8 19 / 35%);
   color-scheme: dark;
 }
@@ -1239,7 +1222,7 @@ textarea {
   border: 1px solid var(--brand-rim-dark);
   border-radius: 8px;
   outline: none;
-  background: #0d2a4a;
+  background: #24292f;
   color: #fff;
   font-family: "Inter:Regular";
   font-size: 15px;
@@ -1263,7 +1246,7 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--brand-cyan);
-  box-shadow: 0 0 0 3px rgb(36 229 255 / 25%);
+  box-shadow: 0 0 0 3px rgb(108 207 255 / 25%);
 }
 form .button {
   width: 100%;
@@ -2211,6 +2194,6 @@ form > small {
   :root[data-theme="light"] {
     --glass-fill: var(--surface);
     --glass-blur: none;
-    --glass-caption: #081d36;
+    --glass-caption: #15191d;
   }
 }
