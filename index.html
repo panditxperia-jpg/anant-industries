@@ -34,7 +34,7 @@
   <body>
     <!-- figma:body-start -->
     <div id="top" class="site-shell">
-    <header class="nav ">
+    <header class="nav">
     <a class="logo" href="./index.html" aria-label="Anant Industries home"><img src="./src/assets/logo.png" alt="Anant Industries Logo"></a>
     <nav aria-label="Main navigation">
       <a href="./index.html#products">Products</a>
@@ -49,30 +49,42 @@
   </div><a class="button button-outline quote-button" href="#contact">Get a quote <span>↗</span></a></div>
   </header>
     <main id="app" tabindex="-1">
-      <section class="hero section-wrap">
-        <div class="hero-image">
-          <img src="./src/assets/home.webp" srcset="./src/assets/home-mobile.webp 640w, ./src/assets/home.webp 1264w" sizes="(max-width: 760px) min(600px, calc(100vw - 32px)), (max-width: 1280px) calc(100vw - 48px), 1232px" width="1264" height="848" fetchpriority="high" alt="Structural steel frame under construction">
-          <div class="hero-shade"></div>
-          <div class="hero-copy">
-            <p class="eyebrow">STRONG FOUNDATIONS. LIMITLESS POSSIBILITIES.</p>
-            <h1>Roofing and steel decking<br>from Hyderabad</h1>
-            <p>Roofing sheets, structural steel products and ventilation for your next build.</p>
-            <div class="button-row">
-              <a class="button button-primary" href="#products">Explore our products</a>
-              <a class="button button-glass" href="#contact">Talk to our team <span>↗</span></a>
-            </div>
+      <section class="hero section-wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-label"><span aria-hidden="true"></span> Roofing &amp; structural steel</p>
+          <h1 id="hero-title">Steel for<br><span>what’s next.</span></h1>
+          <p>Roofing, steel decking and ventilation from Hyderabad. Built for factories, warehouses and everything in between.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="#products">Explore products <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#contact">Talk to our team</a>
           </div>
-          <div class="hero-meta"><span>BUILT FOR INDUSTRY. DESIGNED TO LAST.</span><span>HYDERABAD, INDIA</span></div>
         </div>
-        <p class="service-line">Roofing &nbsp;/&nbsp; Structural support &nbsp;/&nbsp; Cladding &nbsp;/&nbsp; Ventilation</p>
+        <figure class="hero-image">
+          <img src="./src/assets/home.webp" srcset="./src/assets/home-mobile.webp 640w, ./src/assets/home.webp 1264w" sizes="(max-width: 760px) min(600px, calc(100vw - 32px)), (max-width: 1280px) 53vw, 650px" width="1264" height="848" fetchpriority="high" alt="Structural steel frame under construction, blending into a blueprint sketch">
+          <div class="hero-shade" aria-hidden="true"></div>
+          <svg class="hero-trace" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M16 46V16h30m508 0h30v30m0 348v30h-30m-508 0H16v-30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 290h103l43-43h83m339-137H473l-45 44h-72" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 5"/>
+            <circle cx="245" cy="247" r="4" fill="currentColor"/><circle cx="356" cy="154" r="4" fill="currentColor"/>
+          </svg>
+          <span class="hero-plate eyebrow" aria-hidden="true">FIG. 01</span>
+          <figcaption class="hero-meta"><span>Structural steel</span><span>Hyderabad, India</span></figcaption>
+        </figure>
+        <ul class="service-line" aria-label="Product categories"><li>Roofing</li><li>Structural support</li><li>Cladding</li><li>Ventilation</li></ul>
       </section>
 
-      <section id="solutions" class="section-wrap application-grid">
-        <a href="#contact" class="application-card featured"><span class="arrow">↗</span><h3>For industrial builds</h3><p>Strength for factories, warehouses and large-span structures.</p></a><a href="#contact" class="application-card featured"><span class="arrow">↗</span><h3>For commercial spaces</h3><p>Versatile roofing and cladding with a distinctive finish.</p></a><a href="#contact" class="application-card featured"><span class="arrow">↗</span><h3>For residential projects</h3><p>Reliable protection. Comfortable spaces. Lasting value.</p></a>
+      <section id="solutions" class="section-wrap solutions-section" aria-labelledby="solutions-title">
+        <p class="kicker teal">01 / Applications</p>
+        <h2 id="solutions-title">Built for your kind of project.</h2>
+        <div class="application-grid">
+          <a href="#contact" class="application-card featured"><svg class="solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 21V11l6 3V8l6 4V3h4l2 18H3Zm4-3h2m3 0h2m3 0h2"/></svg><span class="arrow" aria-hidden="true">↗</span><h3>Industrial builds</h3><p>Strength for factories, warehouses and large-span structures.</p></a>
+          <a href="#contact" class="application-card featured"><svg class="solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 21V4h12v17m0-12h4v12H2m5-13h2m2 0h2m-6 4h2m2 0h2m-6 4h2m2 0h2"/></svg><span class="arrow" aria-hidden="true">↗</span><h3>Commercial spaces</h3><p>Versatile roofing and cladding with a distinctive finish.</p></a>
+          <a href="#contact" class="application-card featured"><svg class="solution-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 11 10-8 10 8M5 9v12h14V9m-9 12v-7h4v7"/></svg><span class="arrow" aria-hidden="true">↗</span><h3>Residential projects</h3><p>Dependable roofing and cladding for homes.</p></a>
+        </div>
       </section>
 
       <section id="products" class="section-wrap products-section">
-        <p class="kicker teal">For builders</p>
+        <p class="kicker teal">02 / Product catalogue</p>
         <h2>Roofing and structural products</h2>
         <p class="section-intro">Explore steel deck sheets, C and Z purlins, roofing profiles, coils, and accessories. Request a quote with your dimensions, quantity and delivery location.</p>
         <div class="application-grid product-grid">
@@ -116,7 +128,7 @@
       </section>
 
       <section id="why" class="section-wrap strength-section divided">
-        <div class="strength-copy"><p class="kicker teal">Why Anant</p><h2>Strength you can<br>build on.</h2><p class="section-intro">From the first sheet to the final finish, we supply materials that bring durability, precision and performance together.</p>
+        <div class="strength-copy"><p class="kicker teal">03 / Why Anant</p><h2>Strength you can<br>build on.</h2><p class="section-intro">From the first sheet to the final finish, we supply materials that bring durability, precision and performance together.</p>
           <div class="benefits"><div><h3>Quality, without compromise</h3><p>Premium materials and strict quality checks, at every step.</p></div><div><h3>Built around your project</h3><p>A complete product range for diverse construction needs.</p></div></div>
         </div>
         <figure><img loading="lazy" decoding="async" src="./src/assets/why1.png" alt="Profile sheet production line"><figcaption>PRECISION IN EVERY PROFILE.</figcaption></figure>
@@ -133,9 +145,9 @@
         </div>
       </section>
 
-      <section id="works" class="section-wrap works-section"><p class="kicker pink">For every scale of ambition</p><h2>Made for the way you build.</h2><div class="works-grid">
-        <article class="application-card featured"><div><h3>Industrial &amp; structural<span>↗</span></h3><p>Decking and purlins for demanding industrial construction.</p><p></p></div><img loading="lazy" decoding="async" src="./src/assets/17e.png" alt="Industrial structural construction"></article>
-        <article class="application-card featured"><div><h3>Roofing &amp; architectural<span>↗</span></h3><p>Profiles, colour and protection for spaces that stand out.</p><p></p></div><img loading="lazy" decoding="async" src="./src/assets/18e.png" alt="Red roofing sheets"></article>
+      <section id="works" class="section-wrap works-section"><p class="kicker pink">04 / Our work</p><h2>Made for the way you build.</h2><div class="works-grid">
+        <article class="work-card"><img loading="lazy" decoding="async" src="./src/assets/17e.png" alt="Industrial structural construction"><div><h3>Industrial &amp; structural</h3><p>Decking and purlins for demanding industrial construction.</p></div></article>
+        <article class="work-card"><img loading="lazy" decoding="async" src="./src/assets/18e.png" alt="Red roofing sheets"><div><h3>Roofing &amp; architectural</h3><p>Profiles, colour and protection for spaces that stand out.</p></div></article>
       </div></section>
 
       <section class="section-wrap order-section divided"><h2>From your plans to your project.</h2><div class="steps-grid">

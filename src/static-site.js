@@ -11,7 +11,6 @@ if (location.protocol === "file:") {
   }
 }
 
-const prefersLight = matchMedia("(prefers-color-scheme: light)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const themeButtons = [...document.querySelectorAll("[data-set-theme]")];
 let savedTheme;
@@ -33,7 +32,7 @@ function applyTheme(theme) {
 applyTheme(
   savedTheme === "light" || savedTheme === "dark"
     ? savedTheme
-    : prefersLight.matches ? "light" : "dark",
+    : "dark",
 );
 for (const button of themeButtons) {
   button.addEventListener("click", () => {
