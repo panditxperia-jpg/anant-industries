@@ -368,11 +368,13 @@
   --hero-rim: rgb(225 237 249 / 53%);
   position: relative;
   isolation: isolate;
+  width: 100%;
   height: max(0px, min(720px, calc(100svh - var(--header-height, var(--header-estimate, 76px)) - var(--header-inset) - var(--hero-gap))));
+  overflow: clip;
   background:
     linear-gradient(to bottom, transparent 76%, var(--bg)),
     linear-gradient(112deg, rgb(13 28 44 / 32%), rgb(13 28 44 / 8%) 74%),
-    url("./assets/home.webp") center / contain no-repeat,
+    url("./assets/home.webp") center 54% / cover no-repeat,
     #252a31;
   color: #fff;
   color-scheme: dark;
