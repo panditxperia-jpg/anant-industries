@@ -1,5 +1,13 @@
 const root = document.documentElement;
 
+// Keep anchor targets and focused controls clear of the sticky header.
+const header = document.querySelector("header.nav");
+if (header && "ResizeObserver" in window) {
+  new ResizeObserver(() => {
+    root.style.setProperty("--header-height", `${header.offsetHeight}px`);
+  }).observe(header);
+}
+
 // Opening index.html directly has no server to resolve clean product URLs.
 if (location.protocol === "file:") {
   for (const link of document.querySelectorAll("a[href]")) {

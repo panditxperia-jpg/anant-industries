@@ -36,8 +36,9 @@
   --pd-line: color-mix(in srgb, var(--text) 16%, transparent);
   --pd-label-color: color-mix(in srgb, var(--pd-accent) 68%, #f5f8ff);
   min-height: 100dvh;
-  overflow: hidden;
-  background: var(--bg);
+  overflow: clip;
+  background: radial-gradient(ellipse 760px 540px at 95% 34%, var(--glow), transparent),
+    radial-gradient(ellipse 800px 640px at 0% 78%, var(--glow), transparent), var(--bg);
   color: var(--text);
 }
 
@@ -50,19 +51,12 @@
   margin-inline: auto;
 }
 
-.pd-main-nav {
-  position: relative;
-}
-
 .pd-subnav {
   min-height: 56px;
   padding: 0 max(32px, calc((100% - 1280px) / 2));
   display: flex;
   align-items: center;
   gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 40;
   border-bottom: 1px solid var(--glass-rim);
   background: var(--glass-sheen), var(--glass-fill);
   box-shadow: inset 0 1px 0 rgb(217 234 255 / 24%);
@@ -554,9 +548,10 @@
   min-height: 680px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  background: var(--surface-strong);
-  border: 1px solid var(--border);
+  background: var(--glass-panel);
+  border: 1px solid var(--glass-rim);
   border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
   overflow: hidden;
 }
 
@@ -584,6 +579,12 @@
   left: 30px;
   bottom: 28px;
   z-index: 1;
+  padding: 6px 10px;
+  border: 1px solid #7d91af;
+  border-radius: 999px;
+  background: var(--glass-caption);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: #fff;
   font-size: 12px;
   letter-spacing: 1.4px;
@@ -675,7 +676,7 @@
 .pd-numbers {
   padding: 74px 0;
   border-block: 1px solid var(--border);
-  background: radial-gradient(ellipse at 25% 0%, var(--glow), transparent 75%), var(--surface);
+  background: radial-gradient(ellipse at 25% 0%, var(--glow), transparent 75%), var(--glass-panel);
   color: var(--pd-label-color);
 }
 
@@ -727,8 +728,9 @@
   grid-template-rows: auto 1fr auto;
   gap: 0 17px;
   scroll-snap-align: start;
-  background: var(--surface);
-  border: 1px solid var(--pd-line);
+  background: var(--glass-panel);
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--glass-shadow);
 }
 
 .pd-avatar {
@@ -772,7 +774,8 @@
 .pd-related {
   padding: 120px 0;
   overflow: hidden;
-  background: var(--surface-strong);
+  border-block: 1px solid var(--border);
+  background: var(--glass-sheen), var(--surface-strong);
 }
 
 .pd-related-heading {
@@ -808,9 +811,10 @@
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
-  background: var(--bg);
-  border: 1px solid var(--pd-line);
+  background: var(--glass-panel);
+  border: 1px solid var(--glass-rim);
   border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0, 1);
 }
 
@@ -834,6 +838,8 @@
   height: 230px;
   margin-top: 26px;
   object-fit: cover;
+  border: 1px solid var(--glass-rim);
+  border-radius: 12px;
 }
 
 .pd-related-rail p {
@@ -853,8 +859,10 @@
   padding: clamp(48px, 7vw, 96px);
   border: 1px solid #465477;
   border-radius: var(--radius);
-  background: radial-gradient(ellipse at 90% 0%, var(--pd-accent-dark), transparent 72%),
+  background: linear-gradient(135deg, rgb(193 226 255 / 14%), transparent 47%),
+    radial-gradient(ellipse at 90% 0%, var(--pd-accent-dark), transparent 72%),
     linear-gradient(135deg, #202046, #111829);
+  box-shadow: var(--glass-shadow);
   color: #fff;
 }
 
@@ -955,7 +963,6 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0 12px;
-    position: static;
   }
 
   .pd-subnav > span {
@@ -1199,9 +1206,10 @@
 
 .pd-feature-player {
   grid-template-columns: 41.6667% 58.3333%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-rim);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--glass-panel);
+  box-shadow: var(--glass-shadow);
 }
 
 .pd-feature-tabs {
@@ -1314,8 +1322,10 @@
   grid-template-columns: 64px 1fr;
   align-content: start;
   gap: 18px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--text) 5%, transparent);
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--radius);
+  background: var(--glass-panel);
+  box-shadow: var(--glass-shadow);
 }
 
 .pd-quality-icon {
@@ -1371,9 +1381,10 @@
 .pd-carousel-controls button {
   width: 52px;
   height: 52px;
-  border: 1px solid var(--pd-line);
+  border: 1px solid var(--glass-rim);
   border-radius: 50%;
-  background: transparent;
+  background: var(--glass-panel);
+  box-shadow: var(--glass-shadow);
   color: var(--text);
   font-size: 22px;
   cursor: pointer;
@@ -1390,7 +1401,7 @@
 .pd-testimonial-rail article {
   flex-basis: calc((min(1280px, 100vw - 64px) - 44px) / 3);
   padding: 24px;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 @media (max-width: 1040px) {
