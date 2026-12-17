@@ -408,13 +408,13 @@
 }
 .hero-copy {
   border-color: rgb(238 246 253 / 66%);
+  border-top-color: transparent;
   border-bottom-color: rgb(154 178 200 / 48%);
   background:
     radial-gradient(ellipse at 18% 0%, rgb(249 252 255 / 42%), transparent 39%),
     radial-gradient(ellipse at 90% 100%, rgb(174 209 238 / 32%), transparent 36%),
     linear-gradient(160deg, rgb(240 248 255 / 30%), rgb(198 218 236 / 8%) 38%, rgb(26 40 55 / 18%) 77%, rgb(220 236 250 / 24%));
   box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 78%),
     inset 1px 0 2px rgb(234 247 255 / 35%),
     inset 0 -2px 3px rgb(15 23 34 / 36%),
     0 3px 5px rgb(7 13 20 / 20%),
@@ -480,26 +480,25 @@
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   @media (forced-colors: none) and (prefers-reduced-transparency: no-preference) {
     .hero h1 {
-      background:
-        linear-gradient(112deg, transparent 13%, rgb(255 255 255 / 52%) 24%, transparent 36%, transparent 71%, rgb(242 251 255 / 45%) 81%, transparent 92%),
-        linear-gradient(180deg, #fff 12%, #e9f6ff 26%, #a9c3d5 47%, #fff 49%, #f4fbff 53%, #c6dce9 61%, #acc5d7 76%, #f4fbff 94%);
+      --hero-water-glint: linear-gradient(112deg, transparent 13%, rgb(255 255 255 / 52%) 24%, transparent 36%, transparent 71%, rgb(255 255 255 / 42%) 81%, transparent 92%);
+      --hero-water-fill: linear-gradient(180deg, #fff 12%, #f4f4f4 26%, rgb(220 220 220 / 89%) 47%, #fff 49%, #fdfdfd 53%, rgb(237 237 237 / 94%) 61%, rgb(222 222 222 / 89%) 76%, #fafafa 94%);
+      background: var(--hero-water-glint), var(--hero-water-fill);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: 1px rgb(249 253 255 / 86%);
+      -webkit-text-stroke: 1px rgb(255 255 255 / 86%);
       text-shadow: none;
       filter: drop-shadow(0 -1px 0 rgb(255 255 255 / 46%))
-        drop-shadow(0 2px 0 rgb(116 153 177 / 70%))
-        drop-shadow(0 5px 4px rgb(10 17 26 / 85%))
-        drop-shadow(0 10px 16px rgb(153 198 231 / 29%));
+        drop-shadow(0 2px 0 rgb(143 143 143 / 70%))
+        drop-shadow(0 5px 4px rgb(17 17 17 / 85%))
+        drop-shadow(0 10px 16px rgb(225 225 225 / 23%));
     }
   }
   @media (forced-colors: none) and (prefers-reduced-transparency: no-preference) and (prefers-reduced-motion: no-preference) {
     .hero h1 {
       background-image:
-        linear-gradient(112deg, transparent 39%, rgb(255 255 255 / 35%) 47%, #fff 50%, rgb(240 251 255 / 42%) 54%, transparent 63%),
-        linear-gradient(112deg, transparent 13%, rgb(255 255 255 / 52%) 24%, transparent 36%, transparent 71%, rgb(242 251 255 / 45%) 81%, transparent 92%),
-        linear-gradient(180deg, #fff 12%, #e9f6ff 26%, #a9c3d5 47%, #fff 49%, #f4fbff 53%, #c6dce9 61%, #acc5d7 76%, #f4fbff 94%);
+        linear-gradient(112deg, transparent 39%, rgb(255 255 255 / 35%) 47%, #fff 50%, rgb(255 255 255 / 42%) 54%, transparent 63%),
+        var(--hero-water-glint), var(--hero-water-fill);
       background-size: 280% 100%, 100% 100%, 100% 100%;
       background-position: 100% 0, 0 0, 0 0;
       background-repeat: no-repeat;
