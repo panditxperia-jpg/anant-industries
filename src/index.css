@@ -277,26 +277,29 @@
   color: var(--text);
 }
 .nav-products[open] summary::after {
+  color: var(--teal);
   transform: translateY(2px) rotate(225deg);
 }
 .nav-products-list {
   position: absolute;
-  inset-block-start: 100%;
+  inset-block-start: calc(100% + (var(--site-header-height, 80px) - 44px) / 2);
   inset-inline-start: -12px;
   width: min(304px, calc(100vw - 24px));
   max-height: min(440px, calc(100dvh - var(--site-header-height, 80px) - 16px));
   overflow-y: auto;
   overscroll-behavior: contain;
   margin: 0;
-  padding: 6px;
+  padding: 8px;
   list-style: none;
   border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: 0 14px 30px rgb(0 0 0 / 26%);
+  border-radius: 0 0 14px 14px;
+  background: var(--nav);
+  box-shadow: var(--shadow), 0 6px 14px rgb(0 0 0 / 12%);
   color: var(--text);
 }
 .nav-products-list li:first-child {
+  margin-bottom: 4px;
+  padding-bottom: 4px;
   border-bottom: 1px solid var(--border);
 }
 .nav nav .nav-products-list a {
@@ -304,7 +307,13 @@
   padding: 8px 12px;
   border-radius: 8px;
 }
+.nav nav .nav-products-list li:first-child a,
+.nav nav .nav-products-list a[aria-current="page"] {
+  color: var(--teal);
+  font-family: "Inter:Medium", Arial, sans-serif;
+}
 .nav-products-list a:hover,
+.nav-products-list a:focus-visible,
 .nav-products-list a[aria-current="page"] {
   background: var(--surface-strong);
 }
@@ -1648,6 +1657,7 @@ form > small {
     position: static;
   }
   .nav-products-list {
+    inset-block-start: 100%;
     inset-inline: 0;
     margin-inline: auto;
   }
