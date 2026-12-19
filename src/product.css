@@ -34,6 +34,8 @@
 
 .pd-page {
   --pd-line: color-mix(in srgb, var(--text) 16%, transparent);
+  --pd-section-space: clamp(44px, 6vw, 88px);
+  --pd-content-gap: clamp(20px, 3vw, 40px);
   min-height: 100dvh;
   overflow: clip;
   background: var(--bg);
@@ -86,7 +88,7 @@
 }
 
 .pd-brand-hero {
-  padding: 72px 0 48px;
+  padding: clamp(28px, 5vw, 64px) 0;
   position: relative;
   background:
     linear-gradient(var(--pd-line) 1px, transparent 1px),
@@ -95,11 +97,10 @@
 }
 
 .pd-brand-layout {
-  min-height: 590px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: 64px;
+  gap: var(--pd-content-gap);
 }
 
 .pd-proof {
@@ -137,7 +138,7 @@
 
 .pd-brand-copy h1 {
   max-width: 780px;
-  margin-top: 32px;
+  margin-top: 18px;
   font-family: "Inter:Medium";
   font-size: clamp(58px, 6vw, 92px);
   font-weight: 500;
@@ -169,7 +170,6 @@
 }
 
 .pd-brand-art {
-  min-height: 500px;
   position: relative;
   display: grid;
   place-items: center;
@@ -251,8 +251,7 @@
 }
 
 .pd-intro {
-  padding-top: 96px;
-  padding-bottom: 120px;
+  width: 100%;
 }
 
 .pd-label,
@@ -273,17 +272,18 @@
 
 .pd-intro-line {
   max-width: 780px;
-  margin-top: 30px;
+  margin-top: 14px;
   color: var(--muted);
   font-size: clamp(22px, 2vw, 30px);
   line-height: 1.25;
 }
 
 .pd-intro-actions {
-  margin-top: 38px;
+  margin-top: 22px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
+  gap: 12px 18px;
 }
 
 .pd-intro-actions > span {
@@ -396,8 +396,7 @@
 }
 
 .pd-features {
-  padding-top: 128px;
-  padding-bottom: 128px;
+  padding-block: var(--pd-section-space);
 }
 
 .pd-section-title {
@@ -413,7 +412,7 @@
 }
 
 .pd-feature-player {
-  margin-top: 64px;
+  margin-top: var(--pd-content-gap);
   display: grid;
   grid-template-columns: 0.85fr 1.45fr;
   overflow: hidden;
@@ -430,6 +429,7 @@
 }
 
 .pd-feature-tabs button {
+  min-height: 44px;
   padding: 24px 20px;
   display: grid;
   grid-template-columns: 34px 1fr;
@@ -521,14 +521,13 @@
 }
 
 .pd-story-block {
-  min-height: 680px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   background: var(--surface-strong);
 }
 
 .pd-story-image {
-  min-height: 680px;
+  min-height: clamp(320px, 36vw, 490px);
   position: relative;
   overflow: hidden;
 }
@@ -541,6 +540,8 @@
 }
 
 .pd-story-image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -557,21 +558,21 @@
 }
 
 .pd-story-copy {
-  padding: clamp(44px, 6vw, 82px);
+  padding: clamp(24px, 4vw, 52px);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .pd-story-copy h2 {
-  margin-top: 26px;
+  margin-top: 16px;
   font-size: clamp(46px, 5vw, 70px);
   line-height: 1;
   letter-spacing: -2.8px;
 }
 
 .pd-story-copy > p:not(.pd-label) {
-  margin-top: 28px;
+  margin-top: 18px;
   color: var(--muted);
   font-size: 18px;
   line-height: 1.5;
@@ -579,7 +580,10 @@
 
 .pd-story-copy a {
   width: fit-content;
-  margin-top: 36px;
+  margin-top: 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
   padding-bottom: 5px;
   border-bottom: 1px solid var(--pd-accent);
   font-family: "Inter:Medium";
@@ -640,7 +644,7 @@
 }
 
 .pd-numbers {
-  padding: 74px 0;
+  padding: clamp(32px, 4vw, 56px) 0;
   background: var(--pd-accent);
   color: #fff;
 }
@@ -667,13 +671,13 @@
 }
 
 .pd-testimonials {
-  padding: 128px 0;
+  padding-block: var(--pd-section-space);
   overflow: hidden;
 }
 
 .pd-testimonial-rail {
   --pd-side: max(32px, calc((100vw - 1280px) / 2));
-  margin-top: 64px;
+  margin-top: var(--pd-content-gap);
   padding: 0 var(--pd-side) 22px;
   display: flex;
   gap: 22px;
@@ -686,12 +690,10 @@
 
 .pd-testimonial-rail article {
   flex: 0 0 min(600px, calc(100vw - 64px));
-  min-height: 400px;
-  padding: 34px;
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto 1fr auto;
-  gap: 0 17px;
+  gap: 18px 14px;
   scroll-snap-align: start;
   background: var(--surface);
   border: 1px solid var(--pd-line);
@@ -736,7 +738,7 @@
 }
 
 .pd-related {
-  padding: 120px 0;
+  padding-block: var(--pd-section-space);
   overflow: hidden;
   background: var(--surface-strong);
 }
@@ -756,7 +758,7 @@
 
 .pd-related-rail {
   --pd-side: max(32px, calc((100vw - 1280px) / 2));
-  margin-top: 58px;
+  margin-top: var(--pd-content-gap);
   padding: 0 var(--pd-side) 24px;
   display: flex;
   gap: 18px;
@@ -769,8 +771,7 @@
 
 .pd-related-rail > a {
   flex: 0 0 min(420px, calc(100vw - 54px));
-  min-height: 560px;
-  padding: 28px;
+  padding: clamp(16px, 2vw, 24px);
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
@@ -796,13 +797,13 @@
 
 .pd-related-rail img {
   width: 100%;
-  height: 230px;
-  margin-top: 26px;
+  height: clamp(160px, 19vw, 200px);
+  margin-top: 16px;
   object-fit: cover;
 }
 
 .pd-related-rail p {
-  margin-top: 24px;
+  margin-top: 16px;
   color: var(--muted);
   line-height: 1.45;
 }
@@ -814,8 +815,8 @@
 }
 
 .pd-quote {
-  margin-top: 120px;
-  padding: clamp(48px, 7vw, 96px);
+  margin-top: var(--pd-section-space);
+  padding: clamp(24px, 5vw, 64px);
   background:
     radial-gradient(circle at 90% 15%, var(--pd-accent), transparent 36%),
     linear-gradient(135deg, var(--pd-accent-dark), #151218 74%);
@@ -839,8 +840,9 @@
 }
 
 .pd-quote > div {
-  margin-top: 38px;
+  margin-top: 24px;
   display: flex;
+  flex-wrap: wrap;
   gap: 13px;
 }
 
@@ -856,6 +858,10 @@
   grid-template-columns: 1fr 1fr auto;
   gap: 30px;
   border-top: 1px solid var(--pd-line);
+}
+
+.pd-page > .footer {
+  margin-top: var(--pd-section-space);
 }
 
 .pd-footer > p,
@@ -900,9 +906,6 @@
     grid-template-columns: 1fr;
   }
 
-  .pd-story-image {
-    min-height: 500px;
-  }
 }
 
 @media (max-width: 760px) {
@@ -933,15 +936,6 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-  }
-
-  .pd-brand-hero {
-    padding: 40px 0;
-  }
-
-  .pd-brand-layout {
-    min-height: auto;
-    gap: 24px;
   }
 
   .pd-brand-copy h1 {
@@ -1007,21 +1001,10 @@
     height: 70%;
   }
 
-  .pd-features,
-  .pd-testimonials {
-    padding-top: 82px;
-    padding-bottom: 82px;
-  }
-
   .pd-section-title h2,
   .pd-related-heading h2 {
     font-size: clamp(34px, 7vw, 44px);
     letter-spacing: -2px;
-  }
-
-  .pd-feature-player {
-    min-height: auto;
-    margin-top: 42px;
   }
 
   .pd-feature-tabs {
@@ -1037,11 +1020,7 @@
   }
 
   .pd-story-image {
-    min-height: 360px;
-  }
-
-  .pd-story-copy {
-    padding: 38px 26px;
+    min-height: clamp(210px, 56vw, 320px);
   }
 
   .pd-applications {
@@ -1066,17 +1045,8 @@
     --pd-side: 16px;
   }
 
-  .pd-testimonial-rail article {
-    min-height: 430px;
-    padding: 26px;
-  }
-
   .pd-testimonial-rail blockquote {
     font-size: 22px;
-  }
-
-  .pd-related {
-    padding: 82px 0;
   }
 
   .pd-related-heading {
@@ -1087,11 +1057,6 @@
 
   .pd-related-rail {
     --pd-side: 16px;
-  }
-
-  .pd-quote {
-    margin-top: 82px;
-    padding: 42px 26px;
   }
 
   .pd-quote h2 {
@@ -1128,25 +1093,25 @@
 
 /* JetBrains-style product page refinements */
 .pd-organizations {
-  padding-bottom: 112px;
+  width: 100%;
+  padding: clamp(16px, 2vw, 26px);
 }
 
 .pd-organizations h2 {
-  padding-top: 5%;
   font-size: clamp(34px, 4vw, 52px);
   letter-spacing: -1.8px;
   color: var(--prod-btn-txt);
 }
 
 .pd-organizations > div {
-  margin-top: 42px;
+  margin-top: 20px;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 8px;
 }
 
 .pd-organizations span {
-  height: 68px;
+  min-height: 48px;
   padding: 8px;
   display: grid;
   place-items: center;
@@ -1165,7 +1130,7 @@
 }
 
 .pd-feature-tabs {
-  padding: 16px 0 96px 16px;
+  padding: 16px;
   gap: 12px;
   border-right: 0;
 }
@@ -1227,11 +1192,10 @@
 }
 
 .pd-quality {
-  padding-top: 120px;
-  padding-bottom: 120px;
+  padding-block: var(--pd-section-space);
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 70px;
+  gap: var(--pd-content-gap);
   border-bottom: 1px solid var(--pd-line);
 }
 
@@ -1264,8 +1228,7 @@
 }
 
 .pd-quality-cards article {
-  min-height: 220px;
-  padding: 24px;
+  padding: 20px;
   display: grid;
   grid-template-columns: 64px 1fr;
   align-content: start;
@@ -1345,7 +1308,7 @@
 
 .pd-testimonial-rail article {
   flex-basis: calc((min(1280px, 100vw - 64px) - 44px) / 3);
-  padding: 24px;
+  padding: clamp(16px, 2vw, 24px);
   border-radius: 8px;
 }
 
@@ -1376,10 +1339,6 @@
 }
 
 @media (max-width: 760px) {
-  .pd-organizations {
-    padding-bottom: 80px;
-  }
-
   .pd-organizations > div {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1392,12 +1351,6 @@
     width: calc(100% - 32px);
     height: calc(100% - 32px);
     margin: 16px;
-  }
-
-  .pd-quality {
-    padding-top: 82px;
-    padding-bottom: 82px;
-    gap: 42px;
   }
 
   .pd-quality-cards {
