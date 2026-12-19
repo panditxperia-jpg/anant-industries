@@ -1,4 +1,17 @@
 const root = document.documentElement;
+const siteHeader = document.querySelector("header.nav");
+
+if (siteHeader) {
+  const updateHeaderHeight = () => {
+    root.style.setProperty("--site-header-height", `${siteHeader.offsetHeight}px`);
+  };
+  updateHeaderHeight();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+  } else {
+    window.addEventListener("resize", updateHeaderHeight);
+  }
+}
 
 // Opening index.html directly has no server to resolve clean product URLs.
 if (location.protocol === "file:") {

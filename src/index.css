@@ -93,6 +93,7 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-block-start: calc(var(--site-header-height, 80px) + 12px);
     background: var(--bg);
     color-scheme: dark;
     line-height: 1.5;
@@ -191,7 +192,7 @@
 }
 .site-shell {
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
   background: var(--bg);
 }
 .section-wrap {
@@ -205,8 +206,9 @@
   align-items: center;
   gap: 34px;
   background: var(--nav);
-  position: relative;
-  z-index: 20;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
 }
 .logo {
   width: 175px;

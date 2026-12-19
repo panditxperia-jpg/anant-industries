@@ -35,7 +35,7 @@
 .pd-page {
   --pd-line: color-mix(in srgb, var(--text) 16%, transparent);
   min-height: 100dvh;
-  overflow: hidden;
+  overflow: clip;
   background: var(--bg);
   color: var(--text);
 }
@@ -45,19 +45,12 @@
   margin-inline: auto;
 }
 
-.pd-main-nav {
-  position: relative;
-}
-
 .pd-subnav {
   min-height: 56px;
   padding: 0 max(32px, calc((100% - 1280px) / 2));
   display: flex;
   align-items: center;
   gap: 20px;
-  position: sticky;
-  top: 0;
-  z-index: 40;
   border-bottom: 1px solid var(--pd-line);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(18px);
