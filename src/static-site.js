@@ -1,4 +1,19 @@
 const root = document.documentElement;
+
+// Keep local previews and unpublished placeholder pages out of production analytics.
+if (
+  location.protocol === "https:" &&
+  ["anantindustry.in", "www.anantindustry.in"].includes(location.hostname) &&
+  document.querySelector('link[rel="canonical"]')
+) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const tagManager = document.createElement("script");
+  tagManager.async = true;
+  tagManager.src = "https://www.googletagmanager.com/gtm.js?id=GTM-W9PKKBNF";
+  document.head.append(tagManager);
+}
+
 const siteHeader = document.querySelector("header.nav");
 
 if (siteHeader) {

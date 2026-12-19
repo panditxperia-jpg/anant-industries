@@ -9,10 +9,22 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.anantindustry.in/#website",
+          "url": "https://www.anantindustry.in/",
+          "name": "Anant Industries",
+          "inLanguage": "en-IN",
+          "publisher": {"@id": "https://www.anantindustry.in/#business"}
+        },
+        {
         "@type": "LocalBusiness",
+        "@id": "https://www.anantindustry.in/#business",
         "name": "Anant Industries",
         "url": "https://www.anantindustry.in/",
         "image": "https://www.anantindustry.in/src/assets/home.webp",
+        "logo": "https://www.anantindustry.in/src/assets/logo.png",
         "description": "Supplier of roofing sheets, steel decking, C and Z purlins, colour-coated coils, cable trays and turbo ventilators from Hyderabad.",
         "email": "info@anantindustry.in",
         "telephone": "+91 77319 01313",
@@ -24,7 +36,13 @@
           "postalCode": "508252",
           "addressCountry": "IN"
         },
-        "areaServed": {"@type": "Country", "name": "India"}
+        "areaServed": [
+          {"@type": "City", "name": "Hyderabad"},
+          {"@type": "AdministrativeArea", "name": "Telangana"},
+          {"@type": "Country", "name": "India"}
+        ]
+        }
+        ]
       }
     </script>
     <link rel="stylesheet" href="./src/index.css">

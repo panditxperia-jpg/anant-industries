@@ -57,6 +57,10 @@ docker exec anant-industries caddy reload --config /etc/caddy/Caddyfile --adapte
 
 If the second site runs as an app in another container, replace `root`, `encode`, and `file_server` with `reverse_proxy second-app:8080` using its actual container name and port. Put both containers on the same user-defined Docker network. Only Caddy needs to publish ports 80 and 443; it selects the site by hostname.
 
+## Analytics
+
+The live HTTPS site loads Google Tag Manager container `GTM-W9PKKBNF`. It does not load tracking in Make preview. A `GTM-` ID identifies a container, not a GA4 measurement ID. To collect GA4 data, configure a Google tag with your `G-` measurement ID in that container, set up consent where required, and publish the container. After deployment, use Tag Assistant and GA4 Realtime to verify that page views arrive.
+
 ## Search launch checklist
 
 1. The canonical host is `https://www.anantindustry.in`. Configure the clean URL rules below, and set permanent redirects at the host from non-`www` and HTTP to `https://www.anantindustry.in`.
@@ -99,7 +103,7 @@ After applying the rules, check that `/products/metal-decking-sheet` returns `20
 - **Apply the headers.** On Apache, the `.htaccess` headers require `mod_headers`. On Nginx, add the following to the existing HTTPS `server` block. If any `location` blocks set their own `add_header` directives, include these headers there as well so they are not lost through Nginx header inheritance.
 
 ```nginx
-add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src https://static.figma.com; frame-src https://www.google.com; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'; frame-ancestors 'none'" always;
+add_header Content-Security-Policy "default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src https://static.figma.com; frame-src https://www.google.com; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'; frame-ancestors 'none'" always;
 add_header X-Content-Type-Options nosniff always;
 add_header X-Frame-Options DENY always;
 add_header Referrer-Policy strict-origin-when-cross-origin always;
