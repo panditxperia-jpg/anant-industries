@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-site="$(mktemp -d .tmp-static.XXXXXXXX)"
-trap 'rm -rf "$site"' EXIT
+site=".tmp-static-deploy"
+# The verifier checks this directory after the script exits.
+rm -rf -- "$site"
+mkdir -- "$site"
 bash .figma/make/stage-static "$site"
 figma make deploy --build-dir "$site"
