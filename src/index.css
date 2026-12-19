@@ -1126,6 +1126,34 @@ form > small {
   font-family: "Inter:Medium";
   font-size: 14px;
 }
+.footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-social-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+}
+.footer-social-links a:hover {
+  border-color: var(--teal);
+  background: var(--surface-strong);
+  color: var(--teal);
+}
+.footer-social-links svg {
+  width: 20px;
+  height: 20px;
+}
+.footer-social > p {
+  margin-top: 8px;
+  font-size: 14px;
+}
 .footer-bottom {
   grid-column: 1 / -1;
   margin-top: 28px;

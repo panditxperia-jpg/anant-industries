@@ -57,6 +57,10 @@ docker exec anant-industries caddy reload --config /etc/caddy/Caddyfile --adapte
 
 If the second site runs as an app in another container, replace `root`, `encode`, and `file_server` with `reverse_proxy second-app:8080` using its actual container name and port. Put both containers on the same user-defined Docker network. Only Caddy needs to publish ports 80 and 443; it selects the site by hostname.
 
+## Social links
+
+Set the `profile` fields in `socialProfiles` in `src/static-site.js` to the official account URLs. Until then, the footer icons open the platform homepages and show a “coming soon” note.
+
 ## Analytics
 
 The live HTTPS site loads Google Tag Manager container `GTM-W9PKKBNF`. It does not load tracking in Make preview. A `GTM-` ID identifies a container, not a GA4 measurement ID. To collect GA4 data, configure a Google tag with your `G-` measurement ID in that container, set up consent where required, and publish the container. After deployment, use Tag Assistant and GA4 Realtime to verify that page views arrive.

@@ -182,6 +182,40 @@ for (const year of document.querySelectorAll("[data-year]")) {
   year.textContent = new Date().getFullYear();
 }
 
+// Replace each fallback with an official profile URL in the corresponding `profile` field.
+const socialProfiles = [
+  { name: "Instagram", profile: "", fallback: "https://www.instagram.com/", icon: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25"/>' },
+  { name: "Facebook", profile: "", fallback: "https://www.facebook.com/", icon: '<path d="M14 21v-8h2.8l.5-3H14V8c0-.9.3-1.5 1.6-1.5H17V4a18 18 0 0 0-2.3-.2c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.5v8z"/>' },
+  { name: "LinkedIn", profile: "", fallback: "https://www.linkedin.com/", icon: '<circle cx="5.5" cy="5.5" r="2"/><path d="M4 9h3v11H4zm6 0h3v1.5c.7-1.1 1.8-1.8 3.4-1.8 2.4 0 3.6 1.5 3.6 4.3v7h-3v-6.3c0-1.5-.6-2.3-1.8-2.3-1.3 0-2.2.9-2.2 2.5V20h-3z"/>' },
+  { name: "YouTube", profile: "", fallback: "https://www.youtube.com/", icon: '<path fill-rule="evenodd" d="M21.7 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.3 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.9.4 7.9.4s6.3 0 7.9-.4a2.5 2.5 0 0 0 1.8-1.8c.3-1.6.3-4.8.3-4.8s0-3.2-.3-4.8ZM10 9v6l5-3z"/>' },
+];
+
+const footerBrand = document.querySelector(".footer-brand");
+if (footerBrand) {
+  const social = document.createElement("nav");
+  social.className = "footer-social";
+  social.setAttribute("aria-labelledby", "footer-social-title");
+  const title = document.createElement("h4");
+  title.id = "footer-social-title";
+  title.textContent = "Follow us";
+  const links = document.createElement("div");
+  links.className = "footer-social-links";
+  for (const { name, profile, fallback, icon } of socialProfiles) {
+    const link = document.createElement("a");
+    link.href = profile || fallback;
+    link.setAttribute("aria-label", profile ? `Anant Industries on ${name}` : `${name} homepage (placeholder)`);
+    link.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg>`;
+    links.append(link);
+  }
+  social.append(title, links);
+  if (socialProfiles.some(({ profile }) => !profile)) {
+    const note = document.createElement("p");
+    note.textContent = "Official profiles coming soon.";
+    social.append(note);
+  }
+  footerBrand.append(social);
+}
+
 for (const image of document.images) {
   const showFallback = () => {
     const fallback = document.createElement("span");
