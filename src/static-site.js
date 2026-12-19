@@ -28,6 +28,61 @@ if (siteHeader) {
   }
 }
 
+const productsLink = siteHeader?.querySelector('nav a[href$="#products"]');
+if (productsLink) {
+  const products = [
+    ["metal-decking-sheet", "Metal decking sheets"],
+    ["cable-tray", "Cable trays"],
+    ["c-z-purlins", "C and Z purlins"],
+    ["linear-profile-sheets", "Linear profile sheets"],
+    ["color-coated-coils", "Colour coated coils"],
+    ["roofing-sheet-accessories", "Roofing sheet accessories"],
+    ["galvanized-corrugated-sheets", "Galvanized corrugated sheets"],
+    ["color-profile-sheets", "Colour profile sheets"],
+    ["turbo-fans", "Turbo fans"],
+  ];
+  const dropdown = document.createElement("details");
+  dropdown.className = "nav-products";
+  const trigger = document.createElement("summary");
+  trigger.textContent = productsLink.textContent.trim();
+  const list = document.createElement("ul");
+  list.className = "nav-products-list";
+  const home = new URL(productsLink.href);
+  const productBase = new URL("products/", home);
+  const pagePath = location.pathname.replace(/(?:\/index\.html)?\/?$/, "");
+
+  for (const [href, label] of [
+    [home.href, "View all products"],
+    ...products.map(([slug, name]) => [new URL(slug, productBase).href, name]),
+  ]) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = label;
+    if (!link.hash && new URL(href).pathname === pagePath) link.setAttribute("aria-current", "page");
+    item.append(link);
+    list.append(item);
+  }
+
+  dropdown.append(trigger, list);
+  productsLink.replaceWith(dropdown);
+  list.addEventListener("click", (event) => {
+    if (event.target.closest("a")) dropdown.open = false;
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!dropdown.contains(event.target)) dropdown.open = false;
+  });
+  dropdown.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) dropdown.open = false;
+  });
+  dropdown.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !dropdown.open) return;
+    event.preventDefault();
+    trigger.focus();
+    dropdown.open = false;
+  });
+}
+
 // Opening index.html directly has no server to resolve clean product URLs.
 if (location.protocol === "file:") {
   for (const link of document.querySelectorAll("a[href]")) {

@@ -250,6 +250,67 @@
 .footer a:hover {
   color: var(--text);
 }
+.nav-products {
+  position: relative;
+}
+.nav-products summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+.nav-products summary::-webkit-details-marker {
+  display: none;
+}
+.nav-products summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.nav-products[open] summary,
+.nav-products summary:hover {
+  color: var(--text);
+}
+.nav-products[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.nav-products-list {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: -12px;
+  width: min(304px, calc(100vw - 24px));
+  max-height: min(440px, calc(100dvh - var(--site-header-height, 80px) - 16px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 26%);
+  color: var(--text);
+}
+.nav-products-list li:first-child {
+  border-bottom: 1px solid var(--border);
+}
+.nav nav .nav-products-list a {
+  display: flex;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.nav-products-list a:hover,
+.nav-products-list a[aria-current="page"] {
+  background: var(--surface-strong);
+}
+.nav-products-list a:focus-visible {
+  outline-offset: -2px;
+}
 .nav-actions {
   display: flex;
   align-items: center;
@@ -1582,6 +1643,13 @@ form > small {
     flex-wrap: wrap;
     gap: 0 clamp(12px, 3vw, 32px);
     border-top: 1px solid var(--border);
+  }
+  .nav-products {
+    position: static;
+  }
+  .nav-products-list {
+    inset-inline: 0;
+    margin-inline: auto;
   }
   .nav-actions {
     grid-column: 2;
