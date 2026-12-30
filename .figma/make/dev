@@ -4,4 +4,9 @@ set -euo pipefail
 site="$(mktemp -d)"
 trap 'rm -rf "$site"' EXIT
 bash .figma/make/stage-static "$site"
+if [ -f campaign/index.html ]; then
+  mkdir "$site/campaign"
+  cp campaign/index.html campaign/*.jpg "$site/campaign/"
+  (cd "$site/campaign" && python3 -m zipfile -c anant-instagram-posters.zip ./*.jpg)
+fi
 python3 -m http.server "${PORT:-8443}" --bind "${FIGMA_DEV_SERVER_HOST:-0.0.0.0}" --directory "$site"
